@@ -71,3 +71,27 @@ def user_profile(username):
     report_form = ReportUserForm()
     return render_template('profile/user_profile.html', user=user, reviews=reviews, report_form=report_form)
 
+
+@profile_bp.route('/report/<int:user_id>', methods=['POST'])
+@login_required
+def report_user(user_id):
+    reported_user = User.query.get_or_404(user_id)
+    if reported_user.id == current_user.id:
+        flash("You cannot report your own profile.", "warning")
+        return redirect(url_for('profile.my_profile'))
+
+    form = ReportUserForm()
+    if form.validate_on_submit():
+        report = Report(
+            reporter_id=current_user.id,
+            reported_user_id=reported_user.id,
+            reason=form.reason.data,
+            details=form.details.data
+        )
+        db.session.add(report)
+        db.session.commit()
+        flash("Thank you for your report. Our community moderation team will review this promptly.", "info")
+    else:
+        flash("Could not submit report. Please fill in the required fields.", "danger")
+        
+    return redirect(url_for('profile.user_profile', username=reported_user.username))
