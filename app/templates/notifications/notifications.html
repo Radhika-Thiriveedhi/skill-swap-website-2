@@ -20,6 +20,54 @@
                 {% endif %}
             </div>
 
+            {% if notifications %}
+                <div class="d-flex flex-column gap-2">
+                    {% for n in notifications %}
+                    <div class="card p-3 border-0 shadow-sm {% if not n.is_read %}border-start border-4 border-danger{% endif %}" 
+                         style="background: {% if not n.is_read %}#FFFDFB{% else %}#FFFFFF{% endif %};">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="stat-icon stat-icon-{% if n.notification_type == 'request' %}terracotta{% elif n.notification_type == 'session' %}sage{% elif n.notification_type == 'review' %}amber{% else %}terracotta{% endif %}" 
+                                     style="width: 40px; height: 40px; font-size: 1.1rem; flex-shrink: 0;">
+                                    {% if n.notification_type == 'request' %}
+                                        <i class="bi bi-arrow-left-right"></i>
+                                    {% elif n.notification_type == 'session' %}
+                                        <i class="bi bi-calendar-event"></i>
+                                    {% elif n.notification_type == 'review' %}
+                                        <i class="bi bi-star"></i>
+                                    {% else %}
+                                        <i class="bi bi-bell"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark">{{ n.title }}</h6>
+                                    <p class="text-muted small mb-1">{{ n.message }}</p>
+                                    <span class="text-muted" style="font-size: 0.72rem;">{{ n.created_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                {% if not n.is_read %}
+                                    <span class="badge bg-danger rounded-pill" style="font-size: 0.65rem;">New</span>
+                                {% endif %}
+                                {% if n.link %}
+                                    <a href="{{ url_for('notifications.mark_read', notification_id=n.id) }}" class="btn btn-sm btn-outline-primary py-1 px-2 small">
+                                        View
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <div class="stat-icon stat-icon-sage mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.6rem;">
+                        <i class="bi bi-bell-slash"></i>
+                    </div>
+                    <h5 class="fw-bold">All caught up!</h5>
+                    <p class="text-muted small">You don't have any unread notifications.</p>
+                </div>
+            {% endif %}
         </div>
     </div>
 </div>
