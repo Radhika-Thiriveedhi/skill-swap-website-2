@@ -9,3 +9,8 @@ Thank you for helping improve SkillSwap!
 - `fix/<topic>` for bug fixes
 - `test/<topic>` for automated tests
 - `docs/<topic>` for documentation updates
+
+## Pull Request Checklist
+1. Run `python -m pytest tests/ -v` and confirm all tests pass.
+2. Keep routes thin and move domain logic into `app/services/`.
+3. Preserve the warm Terracotta & Clay palette (avoid cold corporate blues).
