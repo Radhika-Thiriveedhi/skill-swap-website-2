@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Review Learning Session with {{ reviewee.full_name }} - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4 my-2">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold mb-0">Rate & Review Your Session</h2>
+                <a href="{{ url_for('sessions.session_details', session_id=session.id) }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back
+                </a>
+            </div>
+
+            <div class="form-card">
+                <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-4" style="background: #FFFDF9; border: 1px solid var(--border-card);">
+                    <div class="avatar-placeholder" style="width: 44px; height: 44px;">
+                        {{ reviewee.full_name[0] }}
+                    </div>
+                    <div>
+                        <span class="text-muted small d-block">Learning Partner</span>
+                        <div class="fw-bold text-dark fs-6">{{ reviewee.full_name }}</div>
+                        <small class="text-muted">Session Topic: {{ session.skill_name }}</small>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('reviews.add_review', session_id=session.id) }}">
+                    {{ form.hidden_tag() }}
+
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
