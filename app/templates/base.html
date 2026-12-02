@@ -72,7 +72,7 @@
                     {% if current_user.is_authenticated %}
                         <!-- Notification Icon with unread badge -->
                         <li class="nav-item me-2 position-relative">
-                            <a class="nav-link p-2" href="{{ url_for('notifications.notifications') }}" title="Notifications">
+                            <a class="nav-link p-2" href="{{ url_for('notifications.notifications') }}" title="Notifications" aria-label="View notifications">
                                 <i class="bi bi-bell fs-5"></i>
                                 {% if unread_notifications_count > 0 %}
                                     <span class="notif-badge">{{ unread_notifications_count }}</span>
