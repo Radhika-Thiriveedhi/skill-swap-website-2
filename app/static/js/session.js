@@ -8,3 +8,11 @@ document.addEventListener('DOMContentLoaded', function () {
         sessionTypeSelect.addEventListener('change', function () {
             if (this.value === 'in-person') {
                 if (locationLabel) locationLabel.innerText = 'Meetup Location / Address';
+                locationInput.setAttribute('placeholder', 'e.g. Starbucks downtown or city library study room');
+            } else {
+                if (locationLabel) locationLabel.innerText = 'Online Video Call Link';
+                locationInput.setAttribute('placeholder', 'e.g. Google Meet or Zoom URL');
+            }
+        });
+    }
+});
