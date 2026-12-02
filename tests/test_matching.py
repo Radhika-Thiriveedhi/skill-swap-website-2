@@ -32,3 +32,18 @@ def test_mutual_swap_scores_highest(app):
         assert matches[0]['score'] >= 80
         assert matches[1]['user'].id == u3.id
         assert matches[1]['match_type'] == 'Mentor Match'
+
+
+def test_category_affinity_match(app):
+    with app.app_context():
+        u1 = _mk_user('c1', 'c1@example.com', 'Dan')
+        u2 = _mk_user('c2', 'c2@example.com', 'Eva')
+        db.session.add_all([
+            UserSkill(user_id=u1.id, skill_name='Guitar', category='Music & Audio'),
+            UserSkill(user_id=u2.id, skill_name='Piano', category='Music & Audio'),
+        ])
+        db.session.commit()
+        matches = MatchingService.get_matches_for_user(u1)
+        assert len(matches) == 1
+        assert matches[0]['match_type'] == 'Category Affinity'
+        assert 35 <= matches[0]['score'] <= 50
