@@ -50,3 +50,17 @@ def test_add_wanted_skill(client, test_user, app):
     with app.app_context():
         wanted = WantedSkill.query.filter_by(skill_name='Watercolor Painting').first()
         assert wanted is not None
+
+
+def test_explore_skills_level_filter(client, test_user):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    client.post('/skills/add', data={
+        'skill_name': 'Rust Systems',
+        'category': 'Programming & Tech',
+        'proficiency_level': 'Expert',
+        'years_of_experience': 5,
+        'description': 'Memory safety and lifetimes.'
+    })
+    resp = client.get('/skills/explore?level=Expert')
+    assert resp.status_code == 200
+    assert b'Rust Systems' in resp.data

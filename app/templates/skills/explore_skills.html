@@ -28,12 +28,25 @@
 
         <!-- Category Filter Pills -->
         <div class="d-flex flex-wrap gap-2 pt-2 border-top">
-            <a href="{{ url_for('skills.explore_skills', q=search_query) }}" class="btn btn-sm {% if not category_filter %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+            <a href="{{ url_for('skills.explore_skills', q=search_query, level=level_filter) }}" class="btn btn-sm {% if not category_filter %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
                 All Disciplines
             </a>
             {% for cat in categories %}
-            <a href="{{ url_for('skills.explore_skills', category=cat, q=search_query) }}" class="btn btn-sm {% if category_filter == cat %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+            <a href="{{ url_for('skills.explore_skills', category=cat, q=search_query, level=level_filter) }}" class="btn btn-sm {% if category_filter == cat %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
                 {{ cat }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Proficiency Level Filter Pills -->
+        <div class="d-flex flex-wrap align-items-center gap-2 pt-2 mt-2">
+            <span class="small text-muted fw-semibold me-1">Level:</span>
+            <a href="{{ url_for('skills.explore_skills', category=category_filter, q=search_query) }}" class="btn btn-sm {% if not level_filter %}btn-accent{% else %}btn-outline-secondary{% endif %} rounded-pill py-0 px-3">
+                Any Level
+            </a>
+            {% for lvl in levels %}
+            <a href="{{ url_for('skills.explore_skills', category=category_filter, q=search_query, level=lvl) }}" class="btn btn-sm {% if level_filter == lvl %}btn-accent{% else %}btn-outline-secondary{% endif %} rounded-pill py-0 px-3">
+                {{ lvl }}
             </a>
             {% endfor %}
         </div>
