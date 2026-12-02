@@ -33,3 +33,27 @@ class SchedulingService:
             NotificationService.notify_session_scheduled(session, scheduled_by_user)
 
         return session
+
+    @staticmethod
+    def complete_session(session):
+        """Marks a session as completed and notifies participants for reviews."""
+        session.status = 'completed'
+        db.session.commit()
+        NotificationService.notify_session_completed(session)
+        return session
+
+    @staticmethod
+    def cancel_session(session, cancelled_by_user=None):
+        """Marks a session as cancelled."""
+        session.status = 'cancelled'
+        db.session.commit()
+        if cancelled_by_user:
+            other_id = session.learner_id if cancelled_by_user.id == session.mentor_id else session.mentor_id
+            NotificationService.create_notification(
+                user_id=other_id,
+                title="Session Cancelled",
+                message=f"{cancelled_by_user.full_name} had to cancel the session scheduled for {session.scheduled_at.strftime('%b %d, %Y')}.",
+                link=f"/sessions/{session.id}",
+                notification_type='session'
+            )
+        return session
