@@ -313,3 +313,19 @@ a:hover {
   color: #842012;
 }
 
+/* Footer */
+.skillswap-footer {
+  background-color: #1C1917;
+  color: #A8A29E;
+  padding: 3.5rem 0 2rem;
+  margin-top: 5rem;
+  border-top: 1px solid #292524;
+}
+
+.skillswap-footer a {
+  color: #D6D3D1;
+}
+
+.skillswap-footer a:hover {
+  color: #FDBA74;
+}
