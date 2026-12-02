@@ -153,8 +153,130 @@ def seed_database():
         db.session.add_all(wanted_data)
         db.session.commit()
 
+        print("Seeding exchange requests, sessions, and reviews...")
+        # 1. Accepted Request between Sarah & Marcus (Completed Session)
+        req1 = SkillRequest(
+            sender_id=sarah.id,
+            receiver_id=marcus.id,
+            requested_skill_name="Python Backend & Flask APIs",
+            offered_skill_name="UI/UX Design & Figma",
+            message="Hi Marcus! I saw you build Flask backends and need design help. I'm a lead designer at a studio and would love to exchange Figma guidance for Python tips!",
+            status="accepted",
+            response_message="Hi Sarah! That's literally the exact swap I was looking for. Accepted! Let's schedule a session."
+        )
+        db.session.add(req1)
+        db.session.commit()
+
+        # Session 1: Sarah teaches Marcus Figma (Completed)
+        sess1 = Session(
+            request_id=req1.id,
+            mentor_id=sarah.id,
+            learner_id=marcus.id,
+            skill_name="UI/UX Design & Figma Fundamentals",
+            scheduled_at=datetime.utcnow() - timedelta(days=5),
+            duration_minutes=60,
+            session_type="online",
+            meeting_link_or_location="https://meet.google.com/abc-swap-figma",
+            status="completed",
+            notes="Covered Figma auto-layout, spacing rules, and reviewed Marcus's dashboard layout."
+        )
+        db.session.add(sess1)
+        db.session.commit()
+
+        # Review from Marcus for Sarah
+        rev1 = Review(
+            session_id=sess1.id,
+            reviewer_id=marcus.id,
+            reviewee_id=sarah.id,
+            rating=5,
+            tags="Patient, Highly Practical, Clear Explanations",
+            comment="Sarah is an exceptional mentor. In just one hour, she completely revamped how I approach Figma layout grids and color hierarchies. My SaaS looks 10x more polished already."
+        )
+        db.session.add(rev1)
+
+        # Session 2: Marcus teaches Sarah Python (Upcoming)
+        sess2 = Session(
+            request_id=req1.id,
+            mentor_id=marcus.id,
+            learner_id=sarah.id,
+            skill_name="Python Automation & Scripting for Designers",
+            scheduled_at=datetime.utcnow() + timedelta(days=2, hours=3),
+            duration_minutes=60,
+            session_type="online",
+            meeting_link_or_location="https://meet.google.com/xyz-swap-python",
+            status="scheduled",
+            notes="We will write a small script to parse user interview CSV files into JSON."
+        )
+        db.session.add(sess2)
+
+        # 2. Completed Session between Elena & David
+        req2 = SkillRequest(
+            sender_id=david.id,
+            receiver_id=elena.id,
+            requested_skill_name="Conversational Spanish",
+            offered_skill_name="Adobe Lightroom Color Grading",
+            message="Hola Elena! I am a commercial photographer traveling to Peru soon. I can teach you professional photo editing in Lightroom in exchange for Spanish practice!",
+            status="accepted",
+            response_message="¡Me parece genial! Let's do this exchange."
+        )
+        db.session.add(req2)
+        db.session.commit()
+
+        sess3 = Session(
+            request_id=req2.id,
+            mentor_id=elena.id,
+            learner_id=david.id,
+            skill_name="Conversational Spanish Travel Essentials",
+            scheduled_at=datetime.utcnow() - timedelta(days=2),
+            duration_minutes=60,
+            session_type="online",
+            meeting_link_or_location="https://meet.google.com/esp-swap-travel",
+            status="completed",
+            notes="Practiced airport, taxi, and café ordering dialogues in Spanish."
+        )
+        db.session.add(sess3)
+        db.session.commit()
+
+        rev2 = Review(
+            session_id=sess3.id,
+            reviewer_id=david.id,
+            reviewee_id=elena.id,
+            rating=5,
+            tags="Super Friendly, Native Pronunciation, Encouraging",
+            comment="Elena created a wonderfully supportive and low-pressure environment. I finally got over my fear of rolling the Spanish 'R'!"
+        )
+        db.session.add(rev2)
+
+        # 3. Pending request from Liam to Maya
+        req3 = SkillRequest(
+            sender_id=liam.id,
+            receiver_id=maya.id,
+            requested_skill_name="SEO & Content Strategy",
+            offered_skill_name="Acoustic Guitar & Chords",
+            message="Hey Maya! I write instrumental music and need advice on how to structure an SEO content plan for my guitar tabs blog. Happy to teach you fingerpicking guitar in return!",
+            status="pending"
+        )
+        db.session.add(req3)
+
+        # Notifications
+        n1 = Notification(
+            user_id=sarah.id,
+            title="Session Scheduled with Marcus",
+            message="Marcus scheduled 'Python Automation' for this weekend. Check your calendar!",
+            link=f"/sessions/{sess2.id}",
+            notification_type="session"
+        )
+        n2 = Notification(
+            user_id=maya.id,
+            title="New Skill Proposal from Liam O'Connor",
+            message="Liam wants to learn 'SEO & Content Strategy' and offered 'Acoustic Guitar'.",
+            link="/requests/received",
+            notification_type="request"
+        )
+        db.session.add_all([n1, n2])
 
         db.session.commit()
+        print("SkillSwap database seeded successfully with realistic human profiles!")
 
 if __name__ == '__main__':
     seed_database()
