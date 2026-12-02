@@ -47,7 +47,37 @@
                     <div class="mb-3">
                         {{ form.location.label(class="form-label") }}
                         {{ form.location(class="form-control" + (" is-invalid" if form.location.errors else ""), placeholder="e.g. Austin, TX or Remote") }}
+                        {% for error in form.location.errors %}
+                            <div class="form-feedback-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
 
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            {{ form.password.label(class="form-label") }}
+                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="At least 6 chars") }}
+                            {% for error in form.password.errors %}
+                                <div class="form-feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-sm-6">
+                            {{ form.confirm_password.label(class="form-label") }}
+                            {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Repeat password") }}
+                            {% for error in form.confirm_password.errors %}
+                                <div class="form-feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        {{ form.submit(class="btn btn-primary py-2") }}
+                    </div>
+
+                    <div class="text-center small text-muted">
+                        Already have an account? 
+                        <a href="{{ url_for('auth.login') }}" class="fw-semibold">Sign in here</a>
+                    </div>
                 </form>
             </div>
         </div>
