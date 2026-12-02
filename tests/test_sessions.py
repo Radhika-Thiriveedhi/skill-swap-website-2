@@ -50,3 +50,17 @@ def test_session_complete(client, test_user, app):
     with app.app_context():
         updated = db.session.get(Session, sess.id)
         assert updated.status == 'completed'
+
+
+def test_scheduling_rejects_past_date(app, test_user):
+    import pytest
+    from app.services.scheduling_service import SchedulingService
+    partner = _create_partner(app, 'past_partner', 'past@example.com')
+    with app.app_context():
+        with pytest.raises(ValueError, match='past'):
+            SchedulingService.schedule_session(
+                mentor_id=test_user.id,
+                learner_id=partner.id,
+                skill_name='Git',
+                scheduled_at=datetime.utcnow() - timedelta(hours=2)
+            )
