@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Session: {{ session.skill_name }} - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4 my-2">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fw-bold mb-0">Learning Session Details</h3>
+                <a href="{{ url_for('sessions.my_sessions') }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Sessions
+                </a>
+            </div>
+
+            <div class="card p-4 p-md-5 border-0 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div>
+                        <span class="badge-terracotta mb-1">Session #{{ session.id }}</span>
+                        <h2 class="fw-extrabold mb-0">{{ session.skill_name }}</h2>
+                    </div>
+                    <div>
+                        {% if session.status == 'scheduled' %}
+                            <span class="badge bg-primary px-3 py-2"><i class="bi bi-clock me-1"></i> Confirmed & Scheduled</span>
+                        {% elif session.status == 'completed' %}
+                            <span class="badge bg-success px-3 py-2"><i class="bi bi-check-circle me-1"></i> Completed</span>
+                        {% elif session.status == 'cancelled' %}
+                            <span class="badge bg-secondary px-3 py-2"><i class="bi bi-x-circle me-1"></i> Cancelled</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 bg-light">
+                            <span class="text-muted small d-block">Scheduled Date & Time</span>
+                            <strong class="text-dark fs-6">{{ session.scheduled_at.strftime('%A, %B %d, %Y') }}</strong>
+                            <div class="text-muted small">{{ session.scheduled_at.strftime('%I:%M %p') }} ({{ session.duration_minutes }} Minutes)</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 bg-light">
+                            <span class="text-muted small d-block">Format & Location</span>
+                            <strong class="text-dark fs-6">{{ session.session_type|capitalize }}</strong>
+                            <div class="text-truncate">
+                                {% if session.session_type == 'online' and session.meeting_link_or_location.startswith('http') %}
+                                    <a href="{{ session.meeting_link_or_location }}" target="_blank" rel="noopener noreferrer" class="text-primary fw-semibold">
+                                        <i class="bi bi-camera-video me-1"></i> Join Call Link
+                                    </a>
+                                {% else %}
+                                    <span class="text-dark">{{ session.meeting_link_or_location }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mentor & Learner Info -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3" style="border: 1px solid var(--border-subtle);">
+                            <span class="badge-terracotta small mb-1">Mentor (Teaching)</span>
+                            <div class="fw-bold fs-6">{{ session.mentor.full_name }}</div>
+                            <small class="text-muted">@{{ session.mentor.username }}</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3" style="border: 1px solid var(--border-subtle);">
+                            <span class="badge-amber small mb-1">Learner (Practicing)</span>
+                            <div class="fw-bold fs-6">{{ session.learner.full_name }}</div>
+                            <small class="text-muted">@{{ session.learner.username }}</small>
+                        </div>
+                    </div>
+                </div>
+
+                {% if session.notes %}
+                <h6 class="fw-bold mb-2">Session Notes & Agenda:</h6>
+                <div class="p-3 rounded-3 bg-light text-body mb-4" style="line-height: 1.7; white-space: pre-line;">
+                    {{ session.notes }}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
