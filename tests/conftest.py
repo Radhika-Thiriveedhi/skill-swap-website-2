@@ -23,3 +23,31 @@ def app():
 def client(app):
     return app.test_client()
 
+@pytest.fixture
+def test_user(app):
+    with app.app_context():
+        user = User(
+            full_name="Alice Tester",
+            username="alice_test",
+            email="alice@example.com",
+            location="Chicago, IL",
+            role="learner"
+        )
+        user.set_password("password123")
+        db.session.add(user)
+        db.session.commit()
+        return User.query.get(user.id)
+
+@pytest.fixture
+def test_admin(app):
+    with app.app_context():
+        admin = User(
+            full_name="Admin Test",
+            username="admin_test",
+            email="admin_test@example.com",
+            role="admin"
+        )
+        admin.set_password("adminpass123")
+        db.session.add(admin)
+        db.session.commit()
+        return User.query.get(admin.id)
