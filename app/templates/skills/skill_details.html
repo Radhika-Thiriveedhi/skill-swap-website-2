@@ -57,7 +57,38 @@
                     {% endfor %}
                 </div>
             </div>
+            {% endif %}
+        </div>
 
+        <!-- Right Column: Mentor Profile Mini-Card -->
+        <div class="col-lg-4">
+            <div class="card p-4 border-0 shadow-sm mb-4">
+                <div class="text-center mb-3">
+                    <div class="avatar-placeholder mx-auto mb-2" style="width: 70px; height: 70px; font-size: 1.8rem; background: #C84B31;">
+                        {{ skill.user.full_name[0] }}
+                    </div>
+                    <h5 class="fw-bold mb-0">
+                        <a href="{{ url_for('profile.user_profile', username=skill.user.username) }}" class="text-dark">
+                            {{ skill.user.full_name }}
+                        </a>
+                    </h5>
+                    <small class="text-muted d-block">@{{ skill.user.username }}</small>
+                    <div class="star-rating small mt-1">
+                        <i class="bi bi-star-fill"></i> {{ skill.user.average_rating() }} ({{ skill.user.total_reviews_count() }} reviews)
+                    </div>
+                </div>
+
+                <div class="small text-muted d-flex flex-column gap-2 border-top pt-3 mb-3">
+                    <div><i class="bi bi-geo-alt me-2"></i> {{ skill.user.location or 'Remote' }}</div>
+                    <div><i class="bi bi-clock me-2"></i> {{ skill.user.availability }}</div>
+                    <div><i class="bi bi-check2-circle me-2 text-success"></i> {{ skill.user.completed_sessions_count() }} sessions completed</div>
+                </div>
+
+                <a href="{{ url_for('profile.user_profile', username=skill.user.username) }}" class="btn btn-outline-secondary btn-sm w-100">
+                    View Full Profile
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
