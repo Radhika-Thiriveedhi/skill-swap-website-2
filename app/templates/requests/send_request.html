@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Propose Skill Exchange to {{ receiver.full_name }} - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4 my-2">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold mb-0">Propose Skill Exchange</h2>
+                <a href="{{ url_for('profile.user_profile', username=receiver.username) }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back to {{ receiver.full_name }}
+                </a>
+            </div>
+
+            <div class="form-card">
+                <!-- Partner summary box -->
+                <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-4" style="background: #FFFDF9; border: 1px solid var(--border-card);">
+                    <div class="avatar-placeholder" style="width: 48px; height: 48px;">
+                        {{ receiver.full_name[0] }}
+                    </div>
+                    <div>
+                        <div class="fw-bold text-dark fs-6">{{ receiver.full_name }}</div>
+                        <small class="text-muted">
+                            {{ receiver.location or 'Remote' }} &bull; 
+                            <span class="star-rating"><i class="bi bi-star-fill"></i> {{ receiver.average_rating() }}</span> &bull; 
+                            Availability: {{ receiver.availability }}
+                        </small>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('requests.send_request', user_id=receiver.id) }}">
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.requested_skill_name.label(class="form-label") }}
+                        {{ form.requested_skill_name(class="form-control" + (" is-invalid" if form.requested_skill_name.errors else ""), placeholder="e.g. UI/UX Design with Figma") }}
+                        {% for error in form.requested_skill_name.errors %}
+                            <div class="form-feedback-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.offered_skill_name.label(class="form-label") }}
+                        {{ form.offered_skill_name(class="form-control" + (" is-invalid" if form.offered_skill_name.errors else ""), placeholder="e.g. Python Backend & Flask, or Mentorship") }}
+                        <small class="text-muted">What skill or knowledge can you teach {{ receiver.full_name.split()[0] }} in return?</small>
+                        {% for error in form.offered_skill_name.errors %}
+                            <div class="form-feedback-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.message.label(class="form-label") }}
+                        {{ form.message(class="form-control" + (" is-invalid" if form.message.errors else "")) }}
+                        <small class="text-muted">Introduce yourself, mention what you hope to work on, and why you reached out.</small>
+                        {% for error in form.message.errors %}
+                            <div class="form-feedback-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('profile.user_profile', username=receiver.username) }}" class="btn btn-secondary">Cancel</a>
+                        {{ form.submit(class="btn btn-primary px-4") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
