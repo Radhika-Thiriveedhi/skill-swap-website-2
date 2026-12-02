@@ -17,3 +17,31 @@ def my_profile():
     return render_template('profile/my_profile.html', user=current_user, reviews=reviews)
 
 
+@profile_bp.route('/edit', methods=['GET', 'POST'])
+@login_required
+def edit_profile():
+    form = EditProfileForm(obj=current_user)
+    password_form = ChangePasswordForm()
+
+    if form.validate_on_submit() and 'submit' in request.form:
+        current_user.full_name = form.full_name.data.strip()
+        current_user.location = form.location.data.strip() if form.location.data else ''
+        current_user.bio = form.bio.data.strip() if form.bio.data else ''
+        current_user.availability = form.availability.data
+
+        # Handle avatar file upload
+        if form.avatar_file.data:
+            file = form.avatar_file.data
+            ext = os.path.splitext(file.filename)[1].lower()
+            unique_filename = f"user_{current_user.id}_{uuid.uuid4().hex[:8]}{ext}"
+            os.makedirs(current_app.config['UPLOAD_FOLDER'], exist_ok=True)
+            file_path = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
+            file.save(file_path)
+            current_user.avatar = unique_filename
+
+        db.session.commit()
+        flash('Your profile details have been successfully updated!', 'success')
+        return redirect(url_for('profile.my_profile'))
+
+    return render_template('profile/edit_profile.html', form=form, password_form=password_form)
+
