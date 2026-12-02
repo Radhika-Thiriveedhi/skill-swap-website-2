@@ -27,3 +27,15 @@ class ChangePasswordForm(FlaskForm):
     confirm_password = PasswordField('Confirm New Password', validators=[DataRequired(), EqualTo('new_password', message='Passwords must match.')])
     submit = SubmitField('Update Password')
 
+
+class ReportUserForm(FlaskForm):
+    reason = SelectField('Reason for Report', choices=[
+        ('Inappropriate Content', 'Inappropriate or offensive content'),
+        ('Spam or Scam', 'Spam, advertising, or scamming'),
+        ('No-Show / Unreliable', 'Repeated no-show for scheduled sessions'),
+        ('Harassment', 'Harassment or disrespectful behavior'),
+        ('Other', 'Other violation')
+    ], validators=[DataRequired()])
+    details = TextAreaField('Additional Details', validators=[DataRequired(), Length(min=10, max=1000)],
+                            render_kw={"rows": 4, "placeholder": "Please provide specific details to help our moderation team investigate..."})
+    submit = SubmitField('Submit Report')
