@@ -119,3 +119,63 @@ a:hover {
   background-color: var(--primary-light);
 }
 
+/* Custom Overrides for Buttons - Removing Blue! */
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 0.6rem 1.35rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 10px rgba(var(--primary-rgb), 0.22);
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.32);
+}
+
+.btn-outline-primary {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  background-color: transparent !important;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+.btn-secondary {
+  background-color: var(--bg-muted) !important;
+  border-color: var(--border-card) !important;
+  color: var(--text-dark) !important;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+.btn-secondary:hover {
+  background-color: var(--border-subtle) !important;
+  color: var(--text-dark) !important;
+}
+
+.btn-accent {
+  background-color: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+.btn-accent:hover {
+  background-color: var(--secondary-hover) !important;
+  border-color: var(--secondary-hover) !important;
+}
+
