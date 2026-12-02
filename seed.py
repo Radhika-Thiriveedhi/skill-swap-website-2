@@ -7,7 +7,7 @@ from app.models.skill import UserSkill, WantedSkill
 from app.models.skill_request import SkillRequest
 from app.models.session import Session
 from app.models.review import Review
-from app.models.notification import Notification
+from app.models.notification import Notification, Report
 
 app = create_app('development')
 
