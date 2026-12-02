@@ -93,3 +93,43 @@ def schedule_session():
 
     return render_template('sessions/schedule_session.html', form=form, partner=partner, skill_req=skill_req)
 
+
+@session_bp.route('/<int:session_id>')
+@login_required
+def session_details(session_id):
+    sess = Session.query.get_or_404(session_id)
+    if current_user.id not in [sess.mentor_id, sess.learner_id] and not current_user.is_admin:
+        flash("You are not authorized to view this session.", "danger")
+        return redirect(url_for('sessions.my_sessions'))
+    
+    # Check if current user has already reviewed this session
+    has_reviewed = sess.reviews.filter_by(reviewer_id=current_user.id).first() is not None
+    other_user = sess.learner if current_user.id == sess.mentor_id else sess.mentor
+
+    return render_template('sessions/session_details.html', session=sess, has_reviewed=has_reviewed, other_user=other_user)
+
+
+@session_bp.route('/complete/<int:session_id>', methods=['POST'])
+@login_required
+def complete_session(session_id):
+    sess = Session.query.get_or_404(session_id)
+    if current_user.id not in [sess.mentor_id, sess.learner_id]:
+        flash("Unauthorized action.", "danger")
+        return redirect(url_for('sessions.my_sessions'))
+
+    SchedulingService.complete_session(sess)
+    flash("Session marked as completed! Don't forget to share feedback.", "success")
+    return redirect(url_for('reviews.add_review', session_id=sess.id))
+
+
+@session_bp.route('/cancel/<int:session_id>', methods=['POST'])
+@login_required
+def cancel_session(session_id):
+    sess = Session.query.get_or_404(session_id)
+    if current_user.id not in [sess.mentor_id, sess.learner_id] and not current_user.is_admin:
+        flash("Unauthorized action.", "danger")
+        return redirect(url_for('sessions.my_sessions'))
+
+    SchedulingService.cancel_session(sess, cancelled_by_user=current_user)
+    flash("Session has been cancelled.", "info")
+    return redirect(url_for('sessions.my_sessions'))
