@@ -59,17 +59,12 @@ class MatchingService:
                 score = 50
                 score += min(len(they_learn_from_me) * 10, 20)
             else:
+                # Check category affinity
+                my_cats = {s.category.lower() for s in user.offered_skills.all()} | {w.category.lower() for w in user.wanted_skills.all()}
+                their_cats = {s.category.lower() for s in other.offered_skills.all()} | {w.category.lower() for w in other.wanted_skills.all()}
+                overlap = my_cats.intersection(their_cats)
+                if overlap:
+                    match_type = 'Category Affinity'
+                    score = 35 + min(len(overlap) * 5, 15)
 
             if score > 0:
-                scored_matches.append({
-                    'user': other,
-                    'score': min(score, 99),
-                    'match_type': match_type,
-                    'i_learn': [item[0] for item in i_learn_from_them],
-                    'they_learn': [item[0] for item in they_learn_from_me],
-                    'rating': other.average_rating(),
-                    'reviews_count': other.total_reviews_count(),
-                    'sessions_completed': other.completed_sessions_count()
-                })
-        scored_matches.sort(key=lambda m: m['score'], reverse=True)
-        return scored_matches[:limit]
