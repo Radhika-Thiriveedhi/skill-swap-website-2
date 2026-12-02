@@ -69,3 +69,32 @@ def request_details(request_id):
         return redirect(url_for('dashboard.user_dashboard'))
     return render_template('requests/request_details.html', req=skill_request)
 
+
+@request_bp.route('/respond/<int:request_id>/<action>', methods=['POST'])
+@login_required
+def respond_request(request_id, action):
+    skill_request = SkillRequest.query.get_or_404(request_id)
+    if skill_request.receiver_id != current_user.id:
+        flash("Only the recipient can respond to this request.", "danger")
+        return redirect(url_for('requests.received_requests'))
+
+    if action not in ['accept', 'reject']:
+        flash("Invalid action.", "warning")
+        return redirect(url_for('requests.received_requests'))
+
+    new_status = 'accepted' if action == 'accept' else 'rejected'
+    skill_request.status = new_status
+    response_msg = request.form.get('response_message', '').strip()
+    if response_msg:
+        skill_request.response_message = response_msg
+
+    db.session.commit()
+    NotificationService.notify_request_status(skill_request, new_status)
+
+    if new_status == 'accepted':
+        flash(f"Request accepted! You and {skill_request.sender.full_name} can now schedule your learning session.", "success")
+        return redirect(url_for('sessions.schedule_session', request_id=skill_request.id))
+    else:
+        flash("Request rejected.", "info")
+        return redirect(url_for('requests.received_requests'))
+
