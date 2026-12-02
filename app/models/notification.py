@@ -12,3 +12,7 @@ class Notification(db.Model):
     link = db.Column(db.String(255), default='')
     notification_type = db.Column(db.String(30), default='system')  # request, session, review, system
     is_read = db.Column(db.Boolean, default=False, index=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f'<Notification {self.id} for User {self.user_id}: {self.title}>'
