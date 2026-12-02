@@ -80,6 +80,96 @@
     </div>
 
     <div class="row g-4">
+        <!-- Main Column: Smart Matches -->
+        <div class="col-lg-8">
+            <!-- Smart Skill Matching Section -->
+            <div class="card p-4 mb-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="fw-bold mb-0"><i class="bi bi-magic text-warning me-2"></i> Smart Recommended Matches</h4>
+                        <small class="text-muted">Calculated based on your teaching craft and learning wishlist</small>
+                    </div>
+                    <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-outline-primary btn-sm">
+                        Browse All
+                    </a>
+                </div>
 
+                <div class="row g-3">
+                    {% for match in recommended_matches %}
+                    <div class="col-12">
+                        <div class="match-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-placeholder" style="width: 44px; height: 44px;">
+                                        {{ match.user.full_name[0] }}
+                                    </div>
+                                    <div>
+                                        <a href="{{ url_for('profile.user_profile', username=match.user.username) }}" class="fw-bold text-dark fs-6 d-block">
+                                            {{ match.user.full_name }}
+                                        </a>
+                                        <small class="text-muted">
+                                            {{ match.user.location or 'Remote' }} &bull;
+                                            <span class="star-rating"><i class="bi bi-star-fill"></i> {{ match.rating if match.rating > 0 else 'New' }}</span>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge-sage fw-bold">{{ match.score }}% Match</span>
+                                    <div class="small text-muted">{{ match.match_type }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row g-2 mb-3 bg-light p-2 rounded-3 small">
+                                <div class="col-sm-6">
+                                    <span class="text-muted d-block">You could learn:</span>
+                                    {% if match.i_learn %}
+                                        {% for skill in match.i_learn %}
+                                            <span class="skill-pill-wanted me-1 d-inline-block my-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">Browse profile for offerings</span>
+                                    {% endif %}
+                                </div>
+                                <div class="col-sm-6 border-start-sm">
+                                    <span class="text-muted d-block">You could teach:</span>
+                                    {% if match.they_learn %}
+                                        {% for skill in match.they_learn %}
+                                            <span class="skill-pill-offered me-1 d-inline-block my-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">Mutual interest match</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-muted">
+                                    <i class="bi bi-clock me-1"></i> {{ match.user.availability }}
+                                </span>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('profile.user_profile', username=match.user.username) }}" class="btn btn-sm btn-outline-primary">
+                                        View Profile
+                                    </a>
+                                    <a href="{{ url_for('requests.send_request', user_id=match.user.id) }}" class="btn btn-sm btn-primary">
+                                        Propose Swap
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 text-center py-4 text-muted">
+                        <i class="bi bi-lightbulb fs-2 text-warning d-block mb-2"></i>
+                        <p class="mb-2">Add more skills to your teaching list and learning wishlist to unlock smart matches!</p>
+                        <a href="{{ url_for('skills.add_skill') }}" class="btn btn-sm btn-primary me-2">Add Teaching Skill</a>
+                        <a href="{{ url_for('skills.add_wanted_skill') }}" class="btn btn-sm btn-outline-primary">Add Learning Goal</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+
+        </div>
+    </div>
 </div>
 {% endblock %}
