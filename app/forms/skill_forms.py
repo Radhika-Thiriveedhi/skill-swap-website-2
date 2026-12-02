@@ -33,3 +33,26 @@ class AddUserSkillForm(FlaskForm):
                                render_kw={"rows": 3, "placeholder": "Share what specific topics, tools, or techniques you can guide a peer through..."})
     submit = SubmitField('Add Teaching Skill')
 
+
+class EditUserSkillForm(FlaskForm):
+    skill_name = StringField('Skill Name', validators=[DataRequired(), Length(max=80)])
+    category = SelectField('Category', choices=CATEGORY_CHOICES, validators=[DataRequired()])
+    proficiency_level = SelectField('Your Proficiency Level', choices=PROFICIENCY_CHOICES)
+    years_of_experience = IntegerField('Years of Experience', validators=[DataRequired(), NumberRange(min=0, max=50)])
+    description = TextAreaField('Description', validators=[Length(max=500)], render_kw={"rows": 3})
+    submit = SubmitField('Save Skill')
+
+
+class AddWantedSkillForm(FlaskForm):
+    skill_name = StringField('Skill You Want to Learn', validators=[DataRequired(), Length(max=80)],
+                            render_kw={"placeholder": "e.g. Figma, Docker, French, Sourdough Baking"})
+    category = SelectField('Category', choices=CATEGORY_CHOICES, validators=[DataRequired()])
+    target_level = SelectField('Target Goal Level', choices=[
+        ('Beginner', 'Beginner (Get started from scratch)'),
+        ('Intermediate', 'Intermediate (Build real projects)'),
+        ('Advanced', 'Advanced (Mastery and best practices)')
+    ], default='Beginner')
+    notes = TextAreaField('Learning Goals / Focus Areas', validators=[Length(max=400)],
+                         render_kw={"rows": 3, "placeholder": "What are your specific learning milestones or questions?"})
+    submit = SubmitField('Add to Learning Wishlist')
+
