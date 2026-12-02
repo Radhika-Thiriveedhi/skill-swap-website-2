@@ -44,10 +44,58 @@
 
                     <div class="mb-3">
                         {{ form.skill_name.label(class="form-label") }}
+                        {{ form.skill_name(class="form-control" + (" is-invalid" if form.skill_name.errors else ""), placeholder="e.g. Python Async Programming or Figma Autolayout") }}
+                        {% for error in form.skill_name.errors %}
+                            <div class="form-feedback-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
 
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-7">
+                            {{ form.scheduled_at.label(class="form-label") }}
+                            {{ form.scheduled_at(class="form-control" + (" is-invalid" if form.scheduled_at.errors else "")) }}
+                            <small class="text-muted">Choose future date and time.</small>
+                            {% for error in form.scheduled_at.errors %}
+                                <div class="form-feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-5">
+                            {{ form.duration_minutes.label(class="form-label") }}
+                            {{ form.duration_minutes(class="form-select") }}
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            {{ form.session_type.label(class="form-label") }}
+                            {{ form.session_type(class="form-select") }}
+                        </div>
+                        <div class="col-md-8">
+                            {{ form.meeting_link_or_location.label(class="form-label") }}
+                            {{ form.meeting_link_or_location(class="form-control" + (" is-invalid" if form.meeting_link_or_location.errors else "")) }}
+                            {% for error in form.meeting_link_or_location.errors %}
+                                <div class="form-feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.notes.label(class="form-label") }}
+                        {{ form.notes(class="form-control") }}
+                        <small class="text-muted">Share any repo links, setup prerequisites, or goals.</small>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('sessions.my_sessions') }}" class="btn btn-secondary">Cancel</a>
+                        {{ form.submit(class="btn btn-primary px-4") }}
+                    </div>
                 </form>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/session.js') }}"></script>
 {% endblock %}
