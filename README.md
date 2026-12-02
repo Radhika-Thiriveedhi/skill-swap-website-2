@@ -106,3 +106,26 @@ SkillSwap/
 │
 ├── tests/                  # Pytest suite
 └── uploads/profile_photos/ # User avatar storage
+```
+
+## Smart Matching Algorithm
+
+The matching engine (`app/services/matching_service.py`) scores potential learning partners without any external AI or paid APIs:
+
+1. **Mutual Skill Swap (80–99%)** – You teach what they want, they teach what you want
+2. **Mentor Match (60–80%)** – A peer offers exactly what you want to learn
+3. **Learner Match (50–70%)** – A peer wants to learn what you can teach
+4. **Category Affinity (35–50%)** – Shared discipline interests (e.g. both in Design)
+
+Reputation bonuses (+3 to +5 pts) are added for highly-rated members.
+
+## Design Philosophy
+
+The UI intentionally avoids cold corporate blues in favor of a **warm Terracotta & Clay** palette — earthy, inviting, and human. The color system uses CSS custom properties making theming trivial.
+
+```css
+--primary: #C84B31;      /* Terracotta Red */
+--secondary: #D97706;    /* Amber Honey */
+--sage: #2D6A4F;         /* Sage Green */
+--bg-page: #FAF7F2;      /* Warm Off-White */
+```
