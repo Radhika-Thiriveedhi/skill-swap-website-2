@@ -98,3 +98,16 @@ def respond_request(request_id, action):
         flash("Request rejected.", "info")
         return redirect(url_for('requests.received_requests'))
 
+
+@request_bp.route('/cancel/<int:request_id>', methods=['POST'])
+@login_required
+def cancel_request(request_id):
+    skill_request = SkillRequest.query.get_or_404(request_id)
+    if skill_request.sender_id != current_user.id:
+        flash("You can only cancel requests you sent.", "danger")
+        return redirect(url_for('requests.sent_requests'))
+
+    skill_request.status = 'cancelled'
+    db.session.commit()
+    flash("Exchange request cancelled.", "info")
+    return redirect(url_for('requests.sent_requests'))
