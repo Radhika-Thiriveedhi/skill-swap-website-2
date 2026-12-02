@@ -64,3 +64,13 @@ def test_scheduling_rejects_past_date(app, test_user):
                 skill_name='Git',
                 scheduled_at=datetime.utcnow() - timedelta(hours=2)
             )
+
+
+def test_unauthorized_user_cannot_view_session(client, test_user, app):
+    p1 = _create_partner(app, 'priv_p1', 'priv1@example.com')
+    p2 = _create_partner(app, 'priv_p2', 'priv2@example.com')
+    sess = _make_session(app, p1, p2)
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    resp = client.get(f'/sessions/{sess.id}', follow_redirects=True)
+    assert resp.status_code == 200
+    assert b'not authorized' in resp.data
