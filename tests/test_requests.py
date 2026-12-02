@@ -70,3 +70,18 @@ def test_respond_request_with_message(client, test_user, app):
         updated = db.session.get(SkillRequest, req_id)
         assert updated.status == 'accepted'
         assert updated.response_message == 'Happy to connect Saturday!'
+
+
+def test_duplicate_pending_request_blocked(client, test_user, app):
+    partner = _create_partner(app, 'dup_partner', 'dup@example.com')
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    payload = {
+        'requested_skill_name': 'Docker',
+        'offered_skill_name': 'Flask',
+        'message': 'Hi! Would love to learn Docker containers with you.'
+    }
+    client.post(f'/requests/send/{partner.id}', data=payload, follow_redirects=True)
+    resp2 = client.post(f'/requests/send/{partner.id}', data=payload, follow_redirects=True)
+    assert b'already have a pending request' in resp2.data
+    with app.app_context():
+        assert SkillRequest.query.filter_by(sender_id=test_user.id, receiver_id=partner.id).count() == 1
