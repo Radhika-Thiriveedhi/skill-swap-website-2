@@ -47,6 +47,22 @@ class User(UserMixin, db.Model):
     def is_admin(self):
         return self.role == 'admin'
 
+    def average_rating(self):
+        reviews = self.reviews_received.all()
+        if not reviews:
+            return 0.0
+        return round(sum(r.rating for r in reviews) / len(reviews), 1)
+
+    def total_reviews_count(self):
+        return self.reviews_received.count()
+
+    def completed_sessions_count(self):
+        mentor_done = self.sessions_as_mentor.filter_by(status='completed').count()
+        learner_done = self.sessions_as_learner.filter_by(status='completed').count()
+        return mentor_done + learner_done
+
+    def unread_notifications_count(self):
+        return self.notifications.filter_by(is_read=False).count()
 
     def __repr__(self):
         return f'<User {self.username}>'
