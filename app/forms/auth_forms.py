@@ -19,3 +19,13 @@ class RegisterForm(FlaskForm):
     confirm_password = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password', message='Passwords must match.')])
     submit = SubmitField('Create SkillSwap Account')
 
+    def validate_username(self, field):
+        user = User.query.filter_by(username=field.data.strip()).first()
+        if user:
+            raise ValidationError('This username is already taken. Please choose another.')
+
+    def validate_email(self, field):
+        user = User.query.filter_by(email=field.data.strip().lower()).first()
+        if user:
+            raise ValidationError('An account with this email address already exists.')
+
