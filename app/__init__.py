@@ -40,3 +40,29 @@ def create_app(config_name='default'):
 
     # Global context processor
     @app.context_processor
+    def inject_global_vars():
+        from datetime import datetime
+        from flask_login import current_user
+        unread_count = 0
+        if current_user.is_authenticated:
+            unread_count = current_user.unread_notifications_count()
+        return {
+            'current_year': datetime.utcnow().year,
+            'unread_notifications_count': unread_count
+        }
+
+    # Error Handlers
+    @app.errorhandler(403)
+    def forbidden_error(error):
+        return render_template('errors/403.html'), 403
+
+    @app.errorhandler(404)
+    def not_found_error(error):
+        return render_template('errors/404.html'), 404
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        db.session.rollback()
+        return render_template('errors/500.html'), 500
+
+    return app
