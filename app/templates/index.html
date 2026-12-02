@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}SkillSwap - Learn by Sharing, Grow by Teaching{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-wrapper">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: var(--primary-light); color: var(--primary); font-size: 0.88rem; font-weight: 700;">
+                    <i class="bi bi-stars"></i> Direct Peer-to-Peer Knowledge Exchange
+                </div>
+                <h1 class="display-4 fw-extrabold mb-3" style="line-height: 1.15; color: var(--text-dark);">
+                    Teach what you love. <br>
+                    <span style="color: var(--primary);">Learn what you need.</span>
+                </h1>
+                <p class="lead text-muted mb-4" style="max-width: 580px;">
+                    Skip expensive courses and static videos. SkillSwap connects you with real peers who have complementary skills. Exchange 1-on-1 sessions, review each other’s craft, and grow together.
+                </p>
+                <div class="d-flex flex-wrap gap-3 hero-actions">
+                    <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-search me-2"></i> Explore Available Skills
+                    </a>
+                    {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg px-4">
+                        Join Community Free
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('dashboard.user_dashboard') }}" class="btn btn-outline-primary btn-lg px-4">
+                        Go to My Dashboard
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="d-flex align-items-center gap-4 mt-4 pt-2 text-muted small">
+                    <div><i class="bi bi-check2-circle text-success me-1"></i> No membership fees</div>
+                    <div><i class="bi bi-check2-circle text-success me-1"></i> Smart match algorithm</div>
+                    <div><i class="bi bi-check2-circle text-success me-1"></i> Verified ratings</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+
+        </div>
+    </div>
+</section>
+{% endblock %}
