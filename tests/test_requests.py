@@ -1,0 +1,41 @@
+from extensions import db
+from app.models.user import User
+from app.models.skill import UserSkill, WantedSkill
+from app.models.skill_request import SkillRequest
+
+def _create_partner(app, username, email):
+    with app.app_context():
+        partner = User(
+            full_name="Partner User",
+            username=username,
+            email=email,
+            role="learner"
+        )
+        partner.set_password("password123")
+        db.session.add(partner)
+        db.session.commit()
+        return User.query.get(partner.id)
+
+def test_send_request(client, test_user, app):
+    partner = _create_partner(app, "partner_one", "partner@example.com")
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    
+    response = client.post(f'/requests/send/{partner.id}', data={
+        'requested_skill_name': 'Music Production',
+        'offered_skill_name': 'Python Scripting',
+        'message': 'Hi! I would love to exchange Python for music production knowledge!'
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert b"sent to Partner User" in response.data or b"Request" in response.data
+
+    with app.app_context():
+        req = SkillRequest.query.filter_by(receiver_id=partner.id).first()
+        assert req is not None
+        assert req.status == 'pending'
+
+def test_cannot_send_request_to_self(client, test_user):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    response = client.post(f'/requests/send/{test_user.id}', data={
+        'requested_skill_name': 'Something',
+        'offered_skill_name': 'Other',
+        'message': 'Test'
