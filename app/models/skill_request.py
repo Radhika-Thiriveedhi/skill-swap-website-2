@@ -16,3 +16,11 @@ class SkillRequest(db.Model):
     status = db.Column(db.String(20), default='pending', index=True)  # pending, accepted, rejected, cancelled
     response_message = db.Column(db.Text, default='')
     
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    # Relationships
+    sessions = db.relationship('Session', backref='request', lazy='dynamic', cascade='all, delete-orphan')
+
+    def __repr__(self):
+        return f'<SkillRequest {self.id}: User {self.sender_id} -> User {self.receiver_id} ({self.status})>'
