@@ -17,3 +17,23 @@ class DevelopmentConfig(Config):
         f"sqlite:///{os.path.join(basedir, 'instance', 'skillswap.db')}"
     )
 
+class TestingConfig(Config):
+    TESTING = True
+    DEBUG = True
+    WTF_CSRF_ENABLED = False
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
+    # No SERVER_NAME so test client works without host matching
+
+class ProductionConfig(Config):
+    DEBUG = False
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        'DATABASE_URL',
+        f"sqlite:///{os.path.join(basedir, 'instance', 'skillswap.db')}"
+    )
+
+config = {
+    'development': DevelopmentConfig,
+    'testing': TestingConfig,
+    'production': ProductionConfig,
+    'default': DevelopmentConfig
+}
