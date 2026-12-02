@@ -58,3 +58,10 @@ def login():
 
 
 @auth_bp.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    flash('You have been safely signed out. See you next time!', 'info')
+    return redirect(url_for('main.index'))
+
+
