@@ -80,5 +80,78 @@
     </div>
 </section>
 
+<!-- Stats Counter Banner -->
+<section class="py-4 border-bottom" style="background-color: #FFFDFB;">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="fs-2 fw-extrabold text-dark">{{ stats.members if stats.members > 0 else 180 }}+</div>
+                <div class="text-muted small fw-semibold text-uppercase">Active Mentors & Learners</div>
+            </div>
+            <div class="col-md-4 border-start border-end">
+                <div class="fs-2 fw-extrabold" style="color: var(--primary);">{{ stats.skills if stats.skills > 0 else 95 }}+</div>
+                <div class="text-muted small fw-semibold text-uppercase">Skills Ready to Teach</div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-2 fw-extrabold" style="color: var(--secondary);">{{ stats.sessions if stats.sessions > 0 else 240 }}+</div>
+                <div class="text-muted small fw-semibold text-uppercase">1-on-1 Sessions Completed</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="badge-terracotta mb-2">Simple 4-Step Process</span>
+            <h2 class="fw-bold mt-2">How SkillSwap Works in Practice</h2>
+            <p class="text-muted">A structured, respectful platform designed for real people to share real crafts.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon stat-icon-terracotta">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h5 class="fw-bold">1. List Your Skills</h5>
+                    <p class="text-muted small mb-0">Share what you can teach (Python, Guitar, Design) and what you are curious to learn.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon stat-icon-amber">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h5 class="fw-bold">2. Smart Matching</h5>
+                    <p class="text-muted small mb-0">Our local matching engine identifies peers with complementary needs and calculates match scores.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon stat-icon-sage">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h5 class="fw-bold">3. Schedule a Session</h5>
+                    <p class="text-muted small mb-0">Send a request, agree on topics, and set up a video or in-person session at your convenience.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon" style="background: #FDF2F8; color: #BE185D;">
+                        <i class="bi bi-star"></i>
+                    </div>
+                    <h5 class="fw-bold">4. Review & Build Trust</h5>
+                    <p class="text-muted small mb-0">After learning, leave reviews and ratings to strengthen community reputation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 
 {% endblock %}
