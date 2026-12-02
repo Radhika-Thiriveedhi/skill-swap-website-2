@@ -1,0 +1,11 @@
+def test_view_public_profile(client, test_user):
+    response = client.get(f'/profile/{test_user.username}')
+    assert response.status_code == 200
+    assert b"Alice Tester" in response.data
+    assert b"Skills Offered to Teach" in response.data
+
+def test_unauthenticated_profile_redirect(client):
+    response = client.get('/profile/me', follow_redirects=False)
+    assert response.status_code == 302
+    assert '/auth/login' in response.headers['Location']
+
