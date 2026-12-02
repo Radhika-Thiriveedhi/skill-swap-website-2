@@ -47,6 +47,15 @@ class User(UserMixin, db.Model):
     def is_admin(self):
         return self.role == 'admin'
 
+    def average_rating(self):
+        reviews = self.reviews_received.all()
+        if not reviews:
+            return 0.0
+        return round(sum(r.rating for r in reviews) / len(reviews), 1)
+
+    def total_reviews_count(self):
+        return self.reviews_received.count()
+
 
     def __repr__(self):
         return f'<User {self.username}>'
