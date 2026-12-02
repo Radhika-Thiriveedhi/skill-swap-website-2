@@ -36,3 +36,21 @@ python seed.py
 # 5. Run the development server
 python run.py
 ```
+
+Open **http://127.0.0.1:5000** in your browser.
+
+## Demo Credentials
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@skillswap.com` | `admin123` |
+| Designer | `sarah@skillswap.com` | `password123` |
+| Developer | `marcus@skillswap.com` | `password123` |
+| Language Coach | `elena@skillswap.com` | `password123` |
+| Photographer | `david@skillswap.com` | `password123` |
+| Musician | `liam@skillswap.com` | `password123` |
+| Marketer | `maya@skillswap.com` | `password123` |
+
+## Running Tests
+
+```bash
