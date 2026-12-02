@@ -9,3 +9,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
             skillCards.forEach(function (card) {
                 const title = card.getAttribute('data-skill-name') || '';
+                const desc = card.getAttribute('data-skill-desc') || '';
+                const author = card.getAttribute('data-author') || '';
+
+                if (title.includes(query) || desc.includes(query) || author.includes(query)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    }
+});
