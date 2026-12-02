@@ -329,3 +329,9 @@ a:hover {
 .skillswap-footer a:hover {
   color: #FDBA74;
 }
+
+/* Keyboard Accessibility */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid rgba(var(--primary-rgb), 0.45);
+  outline-offset: 2px;
+}
