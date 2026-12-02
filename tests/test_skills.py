@@ -23,3 +23,30 @@ def test_explore_skills_public(client):
     response = client.get('/skills/explore')
     assert response.status_code == 200
     assert b"Explore Community Skills" in response.data
+
+def test_explore_skills_search(client, test_user, app):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    client.post('/skills/add', data={
+        'skill_name': 'Go Programming',
+        'category': 'Programming & Tech',
+        'proficiency_level': 'Beginner',
+        'years_of_experience': 1,
+        'description': 'Learning Go basics and goroutines.'
+    })
+    response = client.get('/skills/explore?q=Go')
+    assert response.status_code == 200
+    assert b"Go Programming" in response.data
+
+def test_add_wanted_skill(client, test_user, app):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    
+    response = client.post('/skills/wanted/add', data={
+        'skill_name': 'Watercolor Painting',
+        'category': 'Design & Creative',
+        'target_level': 'Beginner',
+        'notes': 'Want to learn basic wet-on-wet techniques.'
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    with app.app_context():
+        wanted = WantedSkill.query.filter_by(skill_name='Watercolor Painting').first()
+        assert wanted is not None
