@@ -103,6 +103,41 @@ def delete_skill(skill_id):
     return redirect(url_for('profile.my_profile'))
 
 
+@skill_bp.route('/wanted/add', methods=['GET', 'POST'])
+@login_required
+def add_wanted_skill():
+    form = AddWantedSkillForm()
+    if form.validate_on_submit():
+        wanted = WantedSkill(
+            user_id=current_user.id,
+            skill_name=form.skill_name.data.strip(),
+            category=form.category.data,
+            target_level=form.target_level.data,
+            notes=form.notes.data.strip() if form.notes.data else ''
+        )
+        db.session.add(wanted)
+        db.session.commit()
+        flash(f"'{wanted.skill_name}' added to your learning wishlist!", 'success')
+        return redirect(url_for('profile.my_profile'))
+        
+    return render_template('skills/add_wanted_skill.html', form=form)
+
+
+@skill_bp.route('/wanted/delete/<int:wanted_id>', methods=['POST'])
+@login_required
+def delete_wanted_skill(wanted_id):
+    wanted = WantedSkill.query.get_or_404(wanted_id)
+    if wanted.user_id != current_user.id and not current_user.is_admin:
+        flash("You do not have permission to delete this entry.", "danger")
+        return redirect(url_for('profile.my_profile'))
+
+    name = wanted.skill_name
+    db.session.delete(wanted)
+    db.session.commit()
+    flash(f"'{name}' removed from your wishlist.", 'info')
+    return redirect(url_for('profile.my_profile'))
+
+
 @skill_bp.route('/<int:skill_id>')
 def skill_details(skill_id):
     skill = UserSkill.query.get_or_404(skill_id)
