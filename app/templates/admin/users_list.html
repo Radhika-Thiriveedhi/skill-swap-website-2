@@ -37,8 +37,61 @@
                         <th>Joined</th>
                         <th>Status</th>
                         <th class="text-end">Actions</th>
-
-        </table>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="avatar-placeholder" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                    {{ u.full_name[0] }}
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">{{ u.full_name }}</div>
+                                    <small class="text-muted">@{{ u.username }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% if u.role == 'admin' %}
+                                <span class="badge bg-danger">Admin</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Learner</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ u.created_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            {% if u.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Deactivated</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-1">
+                                <a href="{{ url_for('profile.user_profile', username=u.username) }}" class="btn btn-sm btn-outline-secondary" target="_blank">
+                                    Profile
+                                </a>
+                                {% if u.id != current_user.id %}
+                                <form action="{{ url_for('admin.toggle_user_active', user_id=u.id) }}" method="POST" class="d-inline">
+                                    <button class="btn btn-sm {% if u.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}" onclick="return confirm('Toggle status for this user?');">
+                                        {{ 'Ban' if u.is_active else 'Unban' }}
+                                    </button>
+                                </form>
+                                <form action="{{ url_for('admin.toggle_user_role', user_id=u.id) }}" method="POST" class="d-inline">
+                                    <button class="btn btn-sm btn-outline-warning text-dark" onclick="return confirm('Change admin role for this user?');">
+                                        {{ 'Demote' if u.role == 'admin' else 'Promote Admin' }}
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
