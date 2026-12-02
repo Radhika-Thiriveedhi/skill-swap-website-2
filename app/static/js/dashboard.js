@@ -8,3 +8,13 @@ document.addEventListener('DOMContentLoaded', function () {
             const count = +counter.innerText;
             const inc = target / 20;
 
+            if (count < target) {
+                counter.innerText = Math.ceil(count + inc);
+                setTimeout(updateCount, 40);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    });
+});
