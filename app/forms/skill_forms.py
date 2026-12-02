@@ -56,3 +56,32 @@ class AddWantedSkillForm(FlaskForm):
                          render_kw={"rows": 3, "placeholder": "What are your specific learning milestones or questions?"})
     submit = SubmitField('Add to Learning Wishlist')
 
+
+class SkillRequestForm(FlaskForm):
+    requested_skill_name = StringField('Skill You Want to Learn', validators=[DataRequired(), Length(max=80)])
+    offered_skill_name = StringField('Skill You Offer in Exchange', validators=[DataRequired(), Length(max=80)],
+                                    render_kw={"placeholder": "e.g. Python, Italian, Web Design (or 'Peer Mentorship')"})
+    message = TextAreaField('Personal Introduction & Learning Proposal', validators=[DataRequired(), Length(min=10, max=800)],
+                           render_kw={"rows": 4, "placeholder": "Hi! I saw you are offering... I'd love to exchange skills and can help you with..."})
+    submit = SubmitField('Send Skill Exchange Request')
+
+
+class ScheduleSessionForm(FlaskForm):
+    skill_name = StringField('Topic / Skill', validators=[DataRequired(), Length(max=80)])
+    scheduled_at = DateTimeLocalField('Date & Time', format='%Y-%m-%dT%H:%M', validators=[DataRequired()])
+    duration_minutes = SelectField('Session Duration', choices=[
+        ('30', '30 Minutes - Quick sync & review'),
+        ('45', '45 Minutes - Focused session'),
+        ('60', '60 Minutes - Standard full session'),
+        ('90', '90 Minutes - Deep-dive workshop')
+    ], default='60')
+    session_type = SelectField('Format', choices=[
+        ('online', 'Online Video Call'),
+        ('in-person', 'In-Person Meetup')
+    ], default='online')
+    meeting_link_or_location = StringField('Meeting Link or Location', validators=[DataRequired(), Length(max=255)],
+                                          render_kw={"placeholder": "e.g. https://meet.google.com/xyz or 'Local Public Library'"})
+    notes = TextAreaField('Session Agenda / Notes', validators=[Length(max=500)],
+                         render_kw={"rows": 3, "placeholder": "Topics to cover, setup requirements, repos, or prep notes..."})
+    submit = SubmitField('Confirm & Schedule Session')
+
