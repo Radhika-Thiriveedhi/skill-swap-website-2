@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Community Skills - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header with Search & Filter Controls -->
+    <div class="mb-4">
+        <div class="row align-items-center g-3 mb-3">
+            <div class="col-md-6">
+                <h2 class="fw-extrabold mb-1">Explore Community Skills</h2>
+                <p class="text-muted small mb-0">Browse talents offered by real people looking to exchange knowledge.</p>
+            </div>
+            <div class="col-md-6">
+                <!-- Search Form -->
+                <form method="GET" action="{{ url_for('skills.explore_skills') }}" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="q" id="skillSearchInput" class="form-control border-start-0 ps-0" placeholder="Search by skill name, craft, or keyword..." value="{{ search_query }}">
+                    </div>
+                    {% if category_filter %}
+                        <input type="hidden" name="category" value="{{ category_filter }}">
+                    {% endif %}
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+            <a href="{{ url_for('skills.explore_skills', q=search_query) }}" class="btn btn-sm {% if not category_filter %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+                All Disciplines
+            </a>
+            {% for cat in categories %}
+            <a href="{{ url_for('skills.explore_skills', category=cat, q=search_query) }}" class="btn btn-sm {% if category_filter == cat %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+                {{ cat }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Active Filters Summary -->
+    {% if search_query or category_filter or level_filter %}
+    <div class="d-flex align-items-center gap-2 mb-3 small">
+        <span class="text-muted">Filtered by:</span>
+        {% if search_query %}
+            <span class="badge bg-light text-dark border">Query: "{{ search_query }}"</span>
+        {% endif %}
+        {% if category_filter %}
+            <span class="badge-amber">{{ category_filter }}</span>
+        {% endif %}
+        {% if level_filter %}
+            <span class="badge-sage">{{ level_filter }}</span>
+        {% endif %}
+        <a href="{{ url_for('skills.explore_skills') }}" class="text-danger ms-2 text-decoration-none">Reset all</a>
+    </div>
+    {% endif %}
+
+
+</div>
+{% endblock %}
