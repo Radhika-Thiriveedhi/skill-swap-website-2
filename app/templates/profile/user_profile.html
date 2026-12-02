@@ -100,6 +100,77 @@
                 {% endif %}
             </div>
         </div>
+    </div>
 
+    <!-- Peer Reviews -->
+    <div class="card p-4 border-0 shadow-sm">
+        <h4 class="fw-bold mb-3"><i class="bi bi-chat-quote text-warning me-2"></i> Reviews from Learning Partners</h4>
+        {% if reviews %}
+            <div class="row g-3">
+                {% for r in reviews %}
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 h-100" style="background: #FFFDFB; border: 1px solid var(--border-subtle);">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="avatar-placeholder" style="width: 30px; height: 30px; font-size: 0.75rem;">
+                                    {{ r.reviewer.full_name[0] }}
+                                </div>
+                                <div>
+                                    <span class="fw-bold small text-dark d-block">{{ r.reviewer.full_name }}</span>
+                                    <span class="text-muted" style="font-size: 0.72rem;">{{ r.created_at.strftime('%b %d, %Y') }}</span>
+                                </div>
+                            </div>
+                            <div class="star-rating small">
+                                {% for i in range(r.rating) %}<i class="bi bi-star-fill"></i>{% endfor %}
+                            </div>
+                        </div>
+                        <p class="small text-body mb-2">"{{ r.comment }}"</p>
+                        {% if r.tags %}
+                            <div>
+                                {% for tag in r.tags.split(',') %}
+                                    <span class="badge bg-light text-muted border small me-1">{{ tag.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted small text-center py-4 mb-0">No reviews yet for {{ user.full_name }}. Be the first to exchange skills!</p>
+        {% endif %}
+    </div>
 </div>
+
+<!-- Report Modal -->
+{% if current_user.is_authenticated and current_user.id != user.id %}
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius: var(--radius-lg);">
+            <div class="modal-header border-bottom-0">
+                <h5 class="modal-title fw-bold" id="reportModalLabel">Report Profile to Moderators</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('profile.report_user', user_id=user.id) }}" method="POST">
+                {{ report_form.hidden_tag() }}
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">Our moderation team ensures SkillSwap remains safe, respectful, and educational.</p>
+                    <div class="mb-3">
+                        {{ report_form.reason.label(class="form-label") }}
+                        {{ report_form.reason(class="form-select") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ report_form.details.label(class="form-label") }}
+                        {{ report_form.details(class="form-control") }}
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    {{ report_form.submit(class="btn btn-danger btn-sm") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
 {% endblock %}
