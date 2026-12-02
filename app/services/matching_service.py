@@ -68,3 +68,27 @@ class MatchingService:
                     score = 35 + min(len(overlap) * 5, 15)
 
             if score > 0:
+                # Factor in other user's reputation & completed sessions
+                avg_rating = other.average_rating()
+                if avg_rating >= 4.5:
+                    score += 5
+                elif avg_rating >= 4.0:
+                    score += 3
+                
+                # Cap score at 99% (honest, human score feeling)
+                final_score = min(score, 99)
+
+                scored_matches.append({
+                    'user': other,
+                    'score': final_score,
+                    'match_type': match_type,
+                    'i_learn': [item[0] for item in i_learn_from_them],
+                    'they_learn': [item[0] for item in they_learn_from_me],
+                    'rating': avg_rating,
+                    'reviews_count': other.total_reviews_count(),
+                    'sessions_completed': other.completed_sessions_count()
+                })
+
+        # Sort by highest score first
+        scored_matches.sort(key=lambda m: m['score'], reverse=True)
+        return scored_matches[:limit]
