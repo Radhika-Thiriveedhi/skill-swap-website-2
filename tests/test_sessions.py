@@ -17,7 +17,7 @@ def _make_session(app, mentor, learner):
         )
         db.session.add(s)
         db.session.commit()
-        return Session.query.get(s.id)
+        return db.session.get(Session, s.id)
 
 def _create_partner(app, username, email):
     with app.app_context():
@@ -25,7 +25,7 @@ def _create_partner(app, username, email):
         p.set_password("password123")
         db.session.add(p)
         db.session.commit()
-        return User.query.get(p.id)
+        return db.session.get(User, p.id)
 
 def test_my_sessions_page(client, test_user):
     client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
@@ -48,5 +48,5 @@ def test_session_complete(client, test_user, app):
     response = client.post(f'/sessions/complete/{sess.id}', follow_redirects=True)
     assert response.status_code == 200
     with app.app_context():
-        updated = Session.query.get(sess.id)
+        updated = db.session.get(Session, sess.id)
         assert updated.status == 'completed'

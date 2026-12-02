@@ -14,7 +14,7 @@ def _create_partner(app, username, email):
         partner.set_password("password123")
         db.session.add(partner)
         db.session.commit()
-        return User.query.get(partner.id)
+        return db.session.get(User, partner.id)
 
 def test_send_request(client, test_user, app):
     partner = _create_partner(app, "partner_one", "partner@example.com")
