@@ -23,3 +23,23 @@ def user_dashboard():
     # Pending incoming requests
     pending_requests = SkillRequest.query.filter_by(
         receiver_id=current_user.id,
+        status='pending'
+    ).order_by(SkillRequest.created_at.desc()).limit(3).all()
+    
+    # My skills counts
+    offered_count = current_user.offered_skills.count()
+    wanted_count = current_user.wanted_skills.count()
+    completed_sessions = current_user.completed_sessions_count()
+    avg_rating = current_user.average_rating()
+    reviews_count = current_user.total_reviews_count()
+
+    return render_template('dashboard/user_dashboard.html',
+                           user=current_user,
+                           recommended_matches=recommended_matches,
+                           upcoming_sessions=upcoming_sessions,
+                           pending_requests=pending_requests,
+                           offered_count=offered_count,
+                           wanted_count=wanted_count,
+                           completed_sessions=completed_sessions,
+                           avg_rating=avg_rating,
+                           reviews_count=reviews_count)
