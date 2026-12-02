@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Learning Session - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4 my-2">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold mb-0">Schedule a Learning Session</h2>
+                <a href="{{ url_for('sessions.my_sessions') }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Sessions
+                </a>
+            </div>
+
+            <div class="form-card">
+                {% if partner %}
+                <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-4" style="background: #FFFDF9; border: 1px solid var(--border-card);">
+                    <div class="avatar-placeholder" style="width: 44px; height: 44px;">
+                        {{ partner.full_name[0] }}
+                    </div>
+                    <div>
+                        <span class="text-muted small d-block">Session Partner</span>
+                        <div class="fw-bold text-dark fs-6">{{ partner.full_name }} (@{{ partner.username }})</div>
+                        <small class="text-muted">Availability: {{ partner.availability }}</small>
+                    </div>
+                </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('sessions.schedule_session', request_id=skill_req.id if skill_req else None, partner_id=partner.id if partner else None) }}">
+                    {{ form.hidden_tag() }}
+
+                    {% if partner %}
+                        <input type="hidden" name="partner_id" value="{{ partner.id }}">
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">My Role in this Session</label>
+                        <select name="my_role" class="form-select">
+                            <option value="mentor">I am teaching this session (Mentor)</option>
+                            <option value="learner">I am learning during this session (Learner)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.skill_name.label(class="form-label") }}
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
