@@ -212,7 +212,66 @@
             </div>
         </div>
 
+        <!-- Right Sidebar: Pending Requests & Quick Actions -->
+        <div class="col-lg-4">
+            <!-- Pending Requests Card -->
+            <div class="card p-4 mb-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-envelope-open me-2 text-warning"></i> Incoming Requests</h5>
+                    <a href="{{ url_for('requests.received_requests') }}" class="small fw-semibold">View All</a>
+                </div>
 
+                {% if pending_requests %}
+                    {% for req in pending_requests %}
+                    <div class="p-3 rounded-3 mb-2" style="background: #FFFDFB; border: 1px solid var(--border-subtle);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <div class="avatar-placeholder" style="width: 28px; height: 28px; font-size: 0.75rem;">
+                                {{ req.sender.full_name[0] }}
+                            </div>
+                            <span class="fw-bold small text-dark">{{ req.sender.full_name }}</span>
+                        </div>
+                        <div class="small text-muted mb-2">
+                            Wants to learn: <strong class="text-dark">{{ req.requested_skill_name }}</strong><br>
+                            Offers: <span class="badge-terracotta">{{ req.offered_skill_name }}</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <form action="{{ url_for('requests.respond_request', request_id=req.id, action='accept') }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-primary py-0 px-2 small">Accept</button>
+                            </form>
+                            <form action="{{ url_for('requests.respond_request', request_id=req.id, action='reject') }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary py-0 px-2 small">Decline</button>
+                            </form>
+                            <a href="{{ url_for('requests.request_details', request_id=req.id) }}" class="btn btn-sm btn-link py-0 px-1 text-muted small">Review</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted small text-center my-3">No pending exchange requests at the moment.</p>
+                {% endif %}
+            </div>
+
+            <!-- Profile Summary Card -->
+            <div class="card p-4 border-0 shadow-sm">
+                <h6 class="fw-bold mb-3">My Exchange Profile</h6>
+                <div class="d-flex flex-column gap-2 small">
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Username:</span>
+                        <span class="fw-semibold text-dark">@{{ user.username }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Location:</span>
+                        <span class="fw-semibold text-dark">{{ user.location or 'Not specified' }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Availability:</span>
+                        <span class="fw-semibold text-dark">{{ user.availability }}</span>
+                    </div>
+                    <hr class="my-2">
+                    <a href="{{ url_for('profile.my_profile') }}" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="bi bi-pencil-square me-1"></i> Edit Skills & Profile
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
