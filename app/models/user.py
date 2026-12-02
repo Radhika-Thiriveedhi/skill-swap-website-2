@@ -37,3 +37,20 @@ class User(UserMixin, db.Model):
     reports_submitted = db.relationship('Report', foreign_keys='Report.reporter_id', backref='reporter', lazy='dynamic', cascade='all, delete-orphan')
     reports_against = db.relationship('Report', foreign_keys='Report.reported_user_id', backref='reported_user', lazy='dynamic', cascade='all, delete-orphan')
 
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+    @property
+    def is_admin(self):
+        return self.role == 'admin'
+
+
+    def __repr__(self):
+        return f'<User {self.username}>'
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
