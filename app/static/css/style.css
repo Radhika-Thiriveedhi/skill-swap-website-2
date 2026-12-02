@@ -271,3 +271,61 @@ a:hover {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Notification Pill */
+.notif-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background-color: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+/* Flash Messages */
+.alert {
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.alert-success {
+  background-color: #EDF7EE;
+  color: #1E4620;
+}
+
+.alert-info {
+  background-color: #FEF8EC;
+  color: #85530D;
+}
+
+.alert-warning {
+  background-color: #FFF3CD;
+  color: #856404;
+}
+
+.alert-danger {
+  background-color: #FDF0ED;
+  color: #842012;
+}
+
+/* Footer */
+.skillswap-footer {
+  background-color: #1C1917;
+  color: #A8A29E;
+  padding: 3.5rem 0 2rem;
+  margin-top: 5rem;
+  border-top: 1px solid #292524;
+}
+
+.skillswap-footer a {
+  color: #D6D3D1;
+}
+
+.skillswap-footer a:hover {
+  color: #FDBA74;
+}
