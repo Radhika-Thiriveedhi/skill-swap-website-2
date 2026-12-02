@@ -1,0 +1,46 @@
+from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask_login import login_required, current_user
+from extensions import db
+from app.models.skill import Skill, UserSkill, WantedSkill
+from app.models.user import User
+from app.forms.skill_forms import (
+    AddUserSkillForm, EditUserSkillForm, AddWantedSkillForm, CATEGORY_CHOICES, PROFICIENCY_CHOICES
+)
+
+skill_bp = Blueprint('skills', __name__)
+
+@skill_bp.route('/explore')
+def explore_skills():
+    search_query = request.args.get('q', '').strip()
+    category_filter = request.args.get('category', '').strip()
+    level_filter = request.args.get('level', '').strip()
+
+    query = UserSkill.query.join(User).filter(User.is_active == True, UserSkill.is_active == True)
+
+    if search_query:
+        query = query.filter(
+            (UserSkill.skill_name.ilike(f'%{search_query}%')) |
+            (UserSkill.description.ilike(f'%{search_query}%')) |
+            (User.full_name.ilike(f'%{search_query}%'))
+        )
+    
+    if category_filter:
+        query = query.filter(UserSkill.category == category_filter)
+        
+    if level_filter:
+        query = query.filter(UserSkill.proficiency_level == level_filter)
+
+    skills = query.order_by(UserSkill.created_at.desc()).all()
+    
+    # Available categories for sidebar / filter pills
+    categories = [c[0] for c in CATEGORY_CHOICES]
+    levels = [p[0] for p in PROFICIENCY_CHOICES]
+
+    return render_template('skills/explore_skills.html',
+                           skills=skills,
+                           search_query=search_query,
+                           category_filter=category_filter,
+                           level_filter=level_filter,
+                           categories=categories,
+                           levels=levels)
+
