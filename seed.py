@@ -57,6 +57,61 @@ def seed_database():
         marcus.set_password("password123")
         db.session.add(marcus)
 
+        # 4. Elena Rostova (Polyglot & Language Coach)
+        elena = User(
+            full_name="Elena Rostova",
+            username="elena_polyglot",
+            email="elena@skillswap.com",
+            role="learner",
+            location="Montreal, Canada",
+            bio="Language coach and polyglot speaking 4 languages fluently. I love immersive conversational practice. In my free time, I want to learn manual camera controls and Lightroom color grading.",
+            availability="Weekday Mornings"
+        )
+        elena.set_password("password123")
+        db.session.add(elena)
+
+        # 5. David Kim (Photographer)
+        david = User(
+            full_name="David Kim",
+            username="david_photo",
+            email="david@skillswap.com",
+            role="learner",
+            location="Seattle, WA",
+            bio="Freelance photographer and digital editor for outdoor brands. Traveling to South America next winter and eager to learn conversational Spanish from scratch!",
+            availability="Flexible / Weekdays"
+        )
+        david.set_password("password123")
+        db.session.add(david)
+
+        # 6. Liam O'Connor (Guitarist & Songwriter)
+        liam = User(
+            full_name="Liam O'Connor",
+            username="liam_guitar",
+            email="liam@skillswap.com",
+            role="learner",
+            location="Nashville, TN",
+            bio="Acoustic and fingerstyle guitar player with 9 years performing and teaching. Ready to teach beginner chords or advanced modal theory in exchange for growth marketing and copywriting.",
+            availability="Weekend Afternoons"
+        )
+        liam.set_password("password123")
+        db.session.add(liam)
+
+        # 7. Maya Patel (Growth Marketer)
+        maya = User(
+            full_name="Maya Patel",
+            username="maya_market",
+            email="maya@skillswap.com",
+            role="learner",
+            location="New York, NY",
+            bio="Head of marketing at an ed-tech startup. Expert in SEO, storytelling, and copy that converts. Dusting off my acoustic guitar and need patient guidance with chords and rhythm!",
+            availability="Weekday Evenings"
+        )
+        maya.set_password("password123")
+        db.session.add(maya)
+
+        db.session.commit()
+        print("Users created.")
+
 
         db.session.commit()
 
