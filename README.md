@@ -54,3 +54,78 @@ Open **http://127.0.0.1:5000** in your browser.
 ## Running Tests
 
 ```bash
+cd SkillSwap
+pytest tests/ -v
+```
+
+## Project Structure
+
+```
+SkillSwap/
+├── app.py                  # App entry point (with shell context)
+├── run.py                  # Development server launcher
+├── config.py               # Dev / Testing / Production configs
+├── extensions.py           # Flask extensions (db, login_manager)
+├── seed.py                 # Database seeder with realistic profiles
+├── requirements.txt
+│
+├── app/
+│   ├── __init__.py         # Application factory
+│   ├── models/             # SQLAlchemy ORM models
+│   │   ├── user.py
+│   │   ├── skill.py        # UserSkill + WantedSkill
+│   │   ├── skill_request.py
+│   │   ├── session.py
+│   │   ├── review.py
+│   │   └── notification.py # Notification + Report
+│   │
+│   ├── routes/             # Blueprint route handlers
+│   │   ├── auth_routes.py
+│   │   ├── dashboard_routes.py
+│   │   ├── profile_routes.py
+│   │   ├── skill_routes.py
+│   │   ├── request_routes.py
+│   │   ├── session_routes.py
+│   │   ├── review_routes.py
+│   │   ├── notification_routes.py
+│   │   ├── admin_routes.py
+│   │   └── main_routes.py
+│   │
+│   ├── services/           # Business logic layer
+│   │   ├── matching_service.py      # Smart skill-match algorithm
+│   │   ├── notification_service.py  # In-app notifications
+│   │   └── scheduling_service.py    # Session scheduling logic
+│   │
+│   ├── forms/              # WTForms form classes
+│   │   ├── auth_forms.py
+│   │   ├── profile_forms.py
+│   │   └── skill_forms.py
+│   │
+│   ├── templates/          # Jinja2 HTML templates
+│   └── static/             # CSS, JS, and images
+│
+├── tests/                  # Pytest suite
+└── uploads/profile_photos/ # User avatar storage
+```
+
+## Smart Matching Algorithm
+
+The matching engine (`app/services/matching_service.py`) scores potential learning partners without any external AI or paid APIs:
+
+1. **Mutual Skill Swap (80–99%)** – You teach what they want, they teach what you want
+2. **Mentor Match (60–80%)** – A peer offers exactly what you want to learn
+3. **Learner Match (50–70%)** – A peer wants to learn what you can teach
+4. **Category Affinity (35–50%)** – Shared discipline interests (e.g. both in Design)
+
+Reputation bonuses (+3 to +5 pts) are added for highly-rated members.
+
+## Design Philosophy
+
+The UI intentionally avoids cold corporate blues in favor of a **warm Terracotta & Clay** palette — earthy, inviting, and human. The color system uses CSS custom properties making theming trivial.
+
+```css
+--primary: #C84B31;      /* Terracotta Red */
+--secondary: #D97706;    /* Amber Honey */
+--sage: #2D6A4F;         /* Sage Green */
+--bg-page: #FAF7F2;      /* Warm Off-White */
+```
