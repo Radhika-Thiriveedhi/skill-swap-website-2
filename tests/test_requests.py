@@ -53,3 +53,20 @@ def test_received_requests_page(client, test_user):
     response = client.get('/requests/received')
     assert response.status_code == 200
     assert b"Received Requests" in response.data
+
+
+def test_respond_request_with_message(client, test_user, app):
+    partner = _create_partner(app, 'resp_partner', 'resp@example.com')
+    with app.app_context():
+        req = SkillRequest(sender_id=partner.id, receiver_id=test_user.id, offered_skill_name='CSS', requested_skill_name='Python', message='Would love to swap!')
+        db.session.add(req)
+        db.session.commit()
+        req_id = req.id
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    resp = client.post(f'/requests/respond/{req_id}/accept', data={'response_message': 'Happy to connect Saturday!'}, follow_redirects=True)
+    assert resp.status_code == 200
+    with app.app_context():
+        updated = db.session.get(SkillRequest, req_id)
+        assert updated.status == 'accepted'
+        assert updated.response_message == 'Happy to connect Saturday!'
