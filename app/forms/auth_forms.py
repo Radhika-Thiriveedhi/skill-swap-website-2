@@ -29,3 +29,7 @@ class RegisterForm(FlaskForm):
         if user:
             raise ValidationError('An account with this email address already exists.')
 
+
+class ForgotPasswordForm(FlaskForm):
+    email = StringField('Account Email Address', validators=[DataRequired(), Email()])
+    submit = SubmitField('Request Password Reset')
