@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Management - Admin - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <span class="badge-terracotta mb-1"><i class="bi bi-mortarboard me-1"></i> Content Moderation</span>
+            <h2 class="fw-extrabold mb-0">Community Skills Directory</h2>
+        </div>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card p-4 border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Skill Name</th>
+                        <th>Category</th>
+                        <th>Offered By</th>
+                        <th>Proficiency</th>
+                        <th>Years Exp</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in skills %}
+                    <tr>
+                        <td class="fw-bold text-dark">{{ s.skill_name }}</td>
+                        <td><span class="badge-amber">{{ s.category }}</span></td>
+                        <td>
+                            <a href="{{ url_for('profile.user_profile', username=s.user.username) }}" class="text-dark">
+                                {{ s.user.full_name }}
+                            </a>
+                        </td>
+                        <td><span class="badge-sage">{{ s.proficiency_level }}</span></td>
+                        <td>{{ s.years_of_experience }} years</td>
+                        <td class="text-end">
+                            <a href="{{ url_for('skills.skill_details', skill_id=s.id) }}" class="btn btn-sm btn-outline-secondary">
+                                View Details
+                            </a>
+                            <form action="{{ url_for('skills.delete_skill', skill_id=s.id) }}" method="POST" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove this skill listing as admin?');">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
