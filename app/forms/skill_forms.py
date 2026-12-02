@@ -85,3 +85,17 @@ class ScheduleSessionForm(FlaskForm):
                          render_kw={"rows": 3, "placeholder": "Topics to cover, setup requirements, repos, or prep notes..."})
     submit = SubmitField('Confirm & Schedule Session')
 
+
+class ReviewForm(FlaskForm):
+    rating = SelectField('Overall Rating', choices=[
+        ('5', '5 Stars - Outstanding & Inspiring!'),
+        ('4', '4 Stars - Great session, very helpful'),
+        ('3', '3 Stars - Good, covered the basics'),
+        ('2', '2 Stars - Fair, room for improvement'),
+        ('1', '1 Star - Disappointing')
+    ], default='5')
+    tags = StringField('Compliments / Highlights (Comma-separated)', validators=[Length(max=255)],
+                      render_kw={"placeholder": "e.g. Patient, Highly Practical, Clear Explanations, Super Friendly"})
+    comment = TextAreaField('Detailed Review & Feedback', validators=[DataRequired(), Length(min=10, max=1000)],
+                           render_kw={"rows": 4, "placeholder": "Describe what you worked on together, what you learned, and how they helped you grow..."})
+    submit = SubmitField('Submit Review')
