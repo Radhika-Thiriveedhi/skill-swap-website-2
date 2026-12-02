@@ -26,3 +26,12 @@ def test_user_login_and_logout(client, test_user):
 
     # Logout
     logout_resp = client.get('/auth/logout', follow_redirects=True)
+    assert logout_resp.status_code == 200
+    assert b"safely signed out" in logout_resp.data
+
+def test_login_invalid_password(client, test_user):
+    response = client.post('/auth/login', data={
+        'email': 'alice@example.com',
+        'password': 'wrongpassword'
+    }, follow_redirects=True)
+    assert b"Invalid email or password" in response.data
