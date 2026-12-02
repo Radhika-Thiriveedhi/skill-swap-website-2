@@ -27,3 +27,11 @@ def mark_read(notification_id):
         return redirect(note.link)
     return redirect(url_for('notifications.notifications'))
 
+
+@notification_bp.route('/read-all', methods=['POST'])
+@login_required
+def mark_all_read():
+    current_user.notifications.filter_by(is_read=False).update({'is_read': True})
+    db.session.commit()
+    flash("All notifications marked as read.", "info")
+    return redirect(url_for('notifications.notifications'))
