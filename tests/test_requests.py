@@ -39,3 +39,17 @@ def test_cannot_send_request_to_self(client, test_user):
         'requested_skill_name': 'Something',
         'offered_skill_name': 'Other',
         'message': 'Test'
+    }, follow_redirects=True)
+    assert b"cannot send" in response.data
+
+def test_sent_requests_page(client, test_user):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    response = client.get('/requests/sent')
+    assert response.status_code == 200
+    assert b"Sent by Me" in response.data
+
+def test_received_requests_page(client, test_user):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    response = client.get('/requests/received')
+    assert response.status_code == 200
+    assert b"Received Requests" in response.data
