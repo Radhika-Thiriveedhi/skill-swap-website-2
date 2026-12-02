@@ -168,6 +168,50 @@
                 </div>
             </div>
 
+            <!-- Upcoming Learning Sessions -->
+            <div class="card p-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-calendar-event me-2 text-primary"></i> Upcoming Sessions</h5>
+                    <a href="{{ url_for('sessions.my_sessions') }}" class="small fw-semibold">View All</a>
+                </div>
+
+                {% if upcoming_sessions %}
+                    {% for session in upcoming_sessions %}
+                    <div class="session-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="session-date-badge">
+                                <div class="session-date-day">{{ session.scheduled_at.strftime('%d') }}</div>
+                                <div class="session-date-month">{{ session.scheduled_at.strftime('%b') }}</div>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-dark">{{ session.skill_name }}</h6>
+                                <small class="text-muted">
+                                    With 
+                                    {% if session.mentor_id == current_user.id %}
+                                        {{ session.learner.full_name }} (You are Mentor)
+                                    {% else %}
+                                        {{ session.mentor.full_name }} (You are Learner)
+                                    {% endif %}
+                                    &bull; {{ session.scheduled_at.strftime('%I:%M %p') }} ({{ session.duration_minutes }}m)
+                                </small>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <a href="{{ url_for('sessions.session_details', session_id=session.id) }}" class="btn btn-sm btn-outline-primary">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-4 text-muted small">
+                        <i class="bi bi-calendar-plus fs-3 d-block mb-1"></i>
+                        No sessions scheduled yet. Check accepted requests to schedule your next learning session!
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
 
         </div>
     </div>
