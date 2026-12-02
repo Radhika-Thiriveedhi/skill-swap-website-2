@@ -45,3 +45,27 @@ def send_request(user_id):
 
     return render_template('requests/send_request.html', receiver=receiver, form=form)
 
+
+@request_bp.route('/sent')
+@login_required
+def sent_requests():
+    requests = current_user.sent_requests.order_by(SkillRequest.created_at.desc()).all()
+    return render_template('requests/sent_requests.html', requests=requests)
+
+
+@request_bp.route('/received')
+@login_required
+def received_requests():
+    requests = current_user.received_requests.order_by(SkillRequest.created_at.desc()).all()
+    return render_template('requests/received_requests.html', requests=requests)
+
+
+@request_bp.route('/<int:request_id>')
+@login_required
+def request_details(request_id):
+    skill_request = SkillRequest.query.get_or_404(request_id)
+    if current_user.id not in [skill_request.sender_id, skill_request.receiver_id] and not current_user.is_admin:
+        flash("You do not have access to view this request.", "danger")
+        return redirect(url_for('dashboard.user_dashboard'))
+    return render_template('requests/request_details.html', req=skill_request)
+
