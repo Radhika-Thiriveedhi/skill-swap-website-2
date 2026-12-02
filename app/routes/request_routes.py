@@ -27,6 +27,16 @@ def send_request(user_id):
             form.offered_skill_name.data = first_offered.skill_name
 
     if form.validate_on_submit():
+        existing_pending = SkillRequest.query.filter_by(
+            sender_id=current_user.id,
+            receiver_id=receiver.id,
+            requested_skill_name=form.requested_skill_name.data.strip(),
+            status='pending'
+        ).first()
+        if existing_pending:
+            flash('You already have a pending request with this user for that skill.', 'warning')
+            return redirect(url_for('requests.sent_requests'))
+
         skill_request = SkillRequest(
             sender_id=current_user.id,
             receiver_id=receiver.id,
