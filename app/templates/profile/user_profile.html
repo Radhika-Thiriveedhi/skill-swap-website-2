@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.full_name }} (@{{ user.username }}) - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Profile Header Card -->
+    <div class="card p-4 p-md-5 mb-4 border-0 shadow-sm">
+        <div class="row align-items-center g-4">
+            <div class="col-md-auto text-center">
+                <div class="avatar-placeholder" style="width: 84px; height: 84px; font-size: 2.2rem; background: #C84B31;">
+                    {{ user.full_name[0] }}
+                </div>
+            </div>
+            <div class="col-md">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <h2 class="fw-extrabold mb-0">{{ user.full_name }}</h2>
+                    <span class="badge-terracotta">@{{ user.username }}</span>
+                    {% if user.is_admin %}
+                        <span class="badge bg-danger">Admin</span>
+                    {% endif %}
+                </div>
+                <div class="text-muted small mb-2">
+                    <span class="me-3"><i class="bi bi-geo-alt me-1"></i> {{ user.location or 'Location not specified' }}</span>
+                    <span class="me-3"><i class="bi bi-clock me-1"></i> Availability: {{ user.availability }}</span>
+                    <span class="star-rating fw-bold"><i class="bi bi-star-fill"></i> {{ user.average_rating() }} ({{ reviews|length }} reviews)</span>
+                </div>
+                <p class="text-body mb-0">
+                    {{ user.bio or 'This member prefers to let their skills do the talking!' }}
+                </p>
+            </div>
+            <div class="col-md-auto text-md-end">
+                {% if current_user.is_authenticated and current_user.id != user.id %}
+                    <a href="{{ url_for('requests.send_request', user_id=user.id) }}" class="btn btn-primary btn-sm mb-2 d-block">
+                        <i class="bi bi-send me-1"></i> Propose Skill Exchange
+                    </a>
+                    <button class="btn btn-sm btn-link text-muted" data-bs-toggle="modal" data-bs-target="#reportModal">
+                        <i class="bi bi-flag me-1"></i> Report Profile
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Offered vs Wanted -->
+    <div class="row g-4 mb-4">
+        <!-- Skills this user teaches -->
+        <div class="col-lg-6">
+            <div class="card p-4 border-0 shadow-sm h-100">
+                <h4 class="fw-bold mb-3" style="color: var(--primary);"><i class="bi bi-mortarboard me-2"></i> Skills Offered to Teach</h4>
+                {% if user.offered_skills.count() > 0 %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for s in user.offered_skills %}
+                        <div class="p-3 rounded-3" style="background: #FFFDFB; border: 1px solid var(--border-subtle);">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">{{ s.skill_name }}</h6>
+                                    <span class="badge-amber small">{{ s.category }}</span>
+                                    <span class="badge-sage small">{{ s.proficiency_level }} ({{ s.years_of_experience }} yrs exp)</span>
+                                </div>
+                                {% if current_user.is_authenticated and current_user.id != user.id %}
+                                <a href="{{ url_for('requests.send_request', user_id=user.id, skill=s.skill_name) }}" class="btn btn-sm btn-outline-primary py-1 px-2 small">
+                                    Request This
+                                </a>
+                                {% endif %}
+                            </div>
+                            {% if s.description %}
+                                <p class="small text-muted mb-0">{{ s.description }}</p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted small text-center py-4 mb-0">No active skills listed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Skills this user wants to learn -->
+        <div class="col-lg-6">
+            <div class="card p-4 border-0 shadow-sm h-100">
+                <h4 class="fw-bold mb-3" style="color: var(--secondary);"><i class="bi bi-bookmark-star me-2"></i> Skills They Want to Learn</h4>
+                {% if user.wanted_skills.count() > 0 %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for w in user.wanted_skills %}
+                        <div class="p-3 rounded-3" style="background: #FFFDFB; border: 1px solid var(--border-subtle);">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <h6 class="fw-bold mb-0 text-dark">{{ w.skill_name }}</h6>
+                                <span class="badge bg-light text-dark small border">Target: {{ w.target_level }}</span>
+                            </div>
+                            <span class="badge-terracotta small mb-2 d-inline-block">{{ w.category }}</span>
+                            {% if w.notes %}
+                                <p class="small text-muted mb-0">{{ w.notes }}</p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted small text-center py-4 mb-0">No learning wishlist items listed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+</div>
+{% endblock %}
