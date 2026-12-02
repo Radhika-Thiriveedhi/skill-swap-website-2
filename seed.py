@@ -7,7 +7,7 @@ from app.models.skill import UserSkill, WantedSkill
 from app.models.skill_request import SkillRequest
 from app.models.session import Session
 from app.models.review import Review
-from app.models.notification import Notification
+from app.models.notification import Notification, Report
 
 app = create_app('development')
 
@@ -274,6 +274,15 @@ def seed_database():
             notification_type="request"
         )
         db.session.add_all([n1, n2])
+
+        sample_report = Report(
+            reporter_id=sarah.id,
+            reported_user_id=liam.id,
+            reason='No-Show / Unreliable',
+            details='Sample moderation item for admin dashboard review verification.',
+            status='pending'
+        )
+        db.session.add(sample_report)
 
         db.session.commit()
         print("SkillSwap database seeded successfully with realistic human profiles!")
