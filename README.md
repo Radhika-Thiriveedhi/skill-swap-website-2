@@ -54,3 +54,55 @@ Open **http://127.0.0.1:5000** in your browser.
 ## Running Tests
 
 ```bash
+cd SkillSwap
+pytest tests/ -v
+```
+
+## Project Structure
+
+```
+SkillSwap/
+├── app.py                  # App entry point (with shell context)
+├── run.py                  # Development server launcher
+├── config.py               # Dev / Testing / Production configs
+├── extensions.py           # Flask extensions (db, login_manager)
+├── seed.py                 # Database seeder with realistic profiles
+├── requirements.txt
+│
+├── app/
+│   ├── __init__.py         # Application factory
+│   ├── models/             # SQLAlchemy ORM models
+│   │   ├── user.py
+│   │   ├── skill.py        # UserSkill + WantedSkill
+│   │   ├── skill_request.py
+│   │   ├── session.py
+│   │   ├── review.py
+│   │   └── notification.py # Notification + Report
+│   │
+│   ├── routes/             # Blueprint route handlers
+│   │   ├── auth_routes.py
+│   │   ├── dashboard_routes.py
+│   │   ├── profile_routes.py
+│   │   ├── skill_routes.py
+│   │   ├── request_routes.py
+│   │   ├── session_routes.py
+│   │   ├── review_routes.py
+│   │   ├── notification_routes.py
+│   │   ├── admin_routes.py
+│   │   └── main_routes.py
+│   │
+│   ├── services/           # Business logic layer
+│   │   ├── matching_service.py      # Smart skill-match algorithm
+│   │   ├── notification_service.py  # In-app notifications
+│   │   └── scheduling_service.py    # Session scheduling logic
+│   │
+│   ├── forms/              # WTForms form classes
+│   │   ├── auth_forms.py
+│   │   ├── profile_forms.py
+│   │   └── skill_forms.py
+│   │
+│   ├── templates/          # Jinja2 HTML templates
+│   └── static/             # CSS, JS, and images
+│
+├── tests/                  # Pytest suite
+└── uploads/profile_photos/ # User avatar storage
