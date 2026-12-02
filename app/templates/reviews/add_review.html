@@ -28,7 +28,31 @@
                 <form method="POST" action="{{ url_for('reviews.add_review', session_id=session.id) }}">
                     {{ form.hidden_tag() }}
 
+                    <div class="mb-3">
+                        {{ form.rating.label(class="form-label") }}
+                        {{ form.rating(class="form-select") }}
+                    </div>
 
+                    <div class="mb-3">
+                        {{ form.tags.label(class="form-label") }}
+                        {{ form.tags(class="form-control", placeholder="e.g. Patient, Practical, Clear, Engaging, Friendly") }}
+                        <small class="text-muted">Short praise tags that appear on their profile.</small>
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.comment.label(class="form-label") }}
+                        {{ form.comment(class="form-control" + (" is-invalid" if form.comment.errors else "")) }}
+                        <small class="text-muted">How was the session? What did you accomplish together?</small>
+                        {% for error in form.comment.errors %}
+                            <div class="form-feedback-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('sessions.session_details', session_id=session.id) }}" class="btn btn-secondary">Cancel</a>
+                        {{ form.submit(class="btn btn-primary px-4") }}
+                    </div>
+                </form>
             </div>
         </div>
     </div>
