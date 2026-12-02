@@ -86,3 +86,30 @@ def toggle_user_role(user_id):
     flash(f"User {user.username} role switched to {user.role}.", "success")
     return redirect(url_for('admin.users_list'))
 
+
+@admin_bp.route('/reports')
+@login_required
+@admin_required
+def reports_list():
+    reports = Report.query.order_by(Report.created_at.desc()).all()
+    return render_template('admin/reports_list.html', reports=reports)
+
+
+@admin_bp.route('/reports/status/<int:report_id>/<new_status>', methods=['POST'])
+@login_required
+@admin_required
+def update_report_status(report_id, new_status):
+    report = Report.query.get_or_404(report_id)
+    if new_status in ['pending', 'reviewed', 'dismissed']:
+        report.status = new_status
+        db.session.commit()
+        flash(f"Report #{report.id} marked as {new_status}.", "info")
+    return redirect(url_for('admin.reports_list'))
+
+
+@admin_bp.route('/skills')
+@login_required
+@admin_required
+def skills_list():
+    skills = UserSkill.query.order_by(UserSkill.created_at.desc()).all()
+    return render_template('admin/skills_list.html', skills=skills)
