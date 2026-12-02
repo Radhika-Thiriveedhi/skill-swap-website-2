@@ -10,3 +10,7 @@ class Skill(db.Model):
     category = db.Column(db.String(60), nullable=False, index=True)
     description = db.Column(db.Text, default='')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f'<Skill {self.name}>'
+
