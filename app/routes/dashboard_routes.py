@@ -32,6 +32,13 @@ def user_dashboard():
     completed_sessions = current_user.completed_sessions_count()
     avg_rating = current_user.average_rating()
     reviews_count = current_user.total_reviews_count()
+    milestones_done = sum([
+        1 if current_user.bio else 0,
+        1 if offered_count > 0 else 0,
+        1 if wanted_count > 0 else 0,
+        1 if completed_sessions > 0 else 0,
+    ])
+    progress_pct = int((milestones_done / 4) * 100)
 
     return render_template('dashboard/user_dashboard.html',
                            user=current_user,
@@ -42,4 +49,5 @@ def user_dashboard():
                            wanted_count=wanted_count,
                            completed_sessions=completed_sessions,
                            avg_rating=avg_rating,
-                           reviews_count=reviews_count)
+                           reviews_count=reviews_count,
+                           progress_pct=progress_pct)

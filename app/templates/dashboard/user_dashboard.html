@@ -250,6 +250,18 @@
                 {% endif %}
             </div>
 
+            <!-- Learning Progress Card -->
+            <div class="card p-4 mb-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0"><i class="bi bi-graph-up-arrow me-1 text-success"></i> Exchange Readiness</h6>
+                    <span class="badge-sage small">{{ progress_pct }}%</span>
+                </div>
+                <div class="progress mb-2" style="height: 8px; background-color: var(--bg-muted);">
+                    <div class="progress-bar" role="progressbar" style="width: {{ progress_pct }}%; background-color: var(--sage);" aria-valuenow="{{ progress_pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <small class="text-muted">Complete your bio, teaching list, wishlist, and first session to reach 100%.</small>
+            </div>
+
             <!-- Profile Summary Card -->
             <div class="card p-4 border-0 shadow-sm">
                 <h6 class="fw-bold mb-3">My Exchange Profile</h6>
