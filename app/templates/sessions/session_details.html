@@ -78,7 +78,32 @@
                 <h6 class="fw-bold mb-2">Session Notes & Agenda:</h6>
                 <div class="p-3 rounded-3 bg-light text-body mb-4" style="line-height: 1.7; white-space: pre-line;">
                     {{ session.notes }}
+                </div>
+                {% endif %}
 
+                <!-- Actions -->
+                <div class="d-flex flex-wrap justify-content-end gap-2 pt-3 border-top">
+                    {% if session.status == 'scheduled' %}
+                        <form action="{{ url_for('sessions.complete_session', session_id=session.id) }}" method="POST">
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="bi bi-check2-circle me-1"></i> Mark as Completed
+                            </button>
+                        </form>
+                        <form action="{{ url_for('sessions.cancel_session', session_id=session.id) }}" method="POST">
+                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Cancel this scheduled session?');">
+                                Cancel Session
+                            </button>
+                        </form>
+                    {% elif session.status == 'completed' %}
+                        {% if not has_reviewed %}
+                            <a href="{{ url_for('reviews.add_review', session_id=session.id) }}" class="btn btn-primary px-4">
+                                <i class="bi bi-star me-1"></i> Leave Review for {{ other_user.full_name }}
+                            </a>
+                        {% else %}
+                            <span class="badge bg-light text-success border px-3 py-2"><i class="bi bi-check2 me-1"></i> Feedback Submitted</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>
