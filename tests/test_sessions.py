@@ -50,3 +50,27 @@ def test_session_complete(client, test_user, app):
     with app.app_context():
         updated = db.session.get(Session, sess.id)
         assert updated.status == 'completed'
+
+
+def test_scheduling_rejects_past_date(app, test_user):
+    import pytest
+    from app.services.scheduling_service import SchedulingService
+    partner = _create_partner(app, 'past_partner', 'past@example.com')
+    with app.app_context():
+        with pytest.raises(ValueError, match='past'):
+            SchedulingService.schedule_session(
+                mentor_id=test_user.id,
+                learner_id=partner.id,
+                skill_name='Git',
+                scheduled_at=datetime.utcnow() - timedelta(hours=2)
+            )
+
+
+def test_unauthorized_user_cannot_view_session(client, test_user, app):
+    p1 = _create_partner(app, 'priv_p1', 'priv1@example.com')
+    p2 = _create_partner(app, 'priv_p2', 'priv2@example.com')
+    sess = _make_session(app, p1, p2)
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    resp = client.get(f'/sessions/{sess.id}', follow_redirects=True)
+    assert resp.status_code == 200
+    assert b'not authorized' in resp.data
