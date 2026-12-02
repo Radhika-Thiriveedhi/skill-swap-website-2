@@ -36,7 +36,7 @@ def test_user(app):
         user.set_password("password123")
         db.session.add(user)
         db.session.commit()
-        return User.query.get(user.id)
+        return db.session.get(User, user.id)
 
 @pytest.fixture
 def test_admin(app):
@@ -50,4 +50,4 @@ def test_admin(app):
         admin.set_password("adminpass123")
         db.session.add(admin)
         db.session.commit()
-        return User.query.get(admin.id)
+        return db.session.get(User, admin.id)
