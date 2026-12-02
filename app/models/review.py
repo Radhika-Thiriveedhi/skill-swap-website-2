@@ -13,3 +13,7 @@ class Review(db.Model):
     rating = db.Column(db.Integer, nullable=False)  # 1 to 5
     comment = db.Column(db.Text, nullable=False)
     tags = db.Column(db.String(255), default='')  # comma-separated tags e.g. "Patient, Clear, Great Tips"
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f'<Review {self.id}: {self.rating} stars from User {self.reviewer_id} to User {self.reviewee_id}>'
