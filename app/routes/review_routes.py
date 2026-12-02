@@ -30,3 +30,20 @@ def add_review(session_id):
     reviewee = sess.learner if current_user.id == sess.mentor_id else sess.mentor
     form = ReviewForm()
 
+    if form.validate_on_submit():
+        review = Review(
+            session_id=sess.id,
+            reviewer_id=current_user.id,
+            reviewee_id=reviewee.id,
+            rating=int(form.rating.data),
+            tags=form.tags.data.strip() if form.tags.data else '',
+            comment=form.comment.data.strip()
+        )
+        db.session.add(review)
+        db.session.commit()
+
+        NotificationService.notify_review_received(review)
+        flash(f"Thank you! Your feedback for {reviewee.full_name} has been published.", "success")
+        return redirect(url_for('profile.user_profile', username=reviewee.username))
+
+    return render_template('reviews/add_review.html', form=form, session=sess, reviewee=reviewee)
