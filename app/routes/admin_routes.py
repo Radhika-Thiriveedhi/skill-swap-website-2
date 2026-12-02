@@ -43,3 +43,73 @@ def dashboard():
                            recent_reports=recent_reports,
                            recent_sessions=recent_sessions)
 
+
+@admin_bp.route('/users')
+@login_required
+@admin_required
+def users_list():
+    q = request.args.get('q', '').strip()
+    query = User.query
+    if q:
+        query = query.filter((User.username.ilike(f'%{q}%')) | (User.email.ilike(f'%{q}%')) | (User.full_name.ilike(f'%{q}%')))
+    users = query.order_by(User.created_at.desc()).all()
+    return render_template('admin/users_list.html', users=users, q=q)
+
+
+@admin_bp.route('/users/toggle-active/<int:user_id>', methods=['POST'])
+@login_required
+@admin_required
+def toggle_user_active(user_id):
+    user = User.query.get_or_404(user_id)
+    if user.id == current_user.id:
+        flash("You cannot deactivate your own administrative account.", "warning")
+        return redirect(url_for('admin.users_list'))
+
+    user.is_active = not user.is_active
+    db.session.commit()
+    status_str = "activated" if user.is_active else "deactivated (banned)"
+    flash(f"User {user.username} has been {status_str}.", "info")
+    return redirect(url_for('admin.users_list'))
+
+
+@admin_bp.route('/users/toggle-role/<int:user_id>', methods=['POST'])
+@login_required
+@admin_required
+def toggle_user_role(user_id):
+    user = User.query.get_or_404(user_id)
+    if user.id == current_user.id:
+        flash("You cannot alter your own admin privileges.", "warning")
+        return redirect(url_for('admin.users_list'))
+
+    user.role = 'learner' if user.role == 'admin' else 'admin'
+    db.session.commit()
+    flash(f"User {user.username} role switched to {user.role}.", "success")
+    return redirect(url_for('admin.users_list'))
+
+
+@admin_bp.route('/reports')
+@login_required
+@admin_required
+def reports_list():
+    reports = Report.query.order_by(Report.created_at.desc()).all()
+    return render_template('admin/reports_list.html', reports=reports)
+
+
+@admin_bp.route('/reports/status/<int:report_id>/<new_status>', methods=['POST'])
+@login_required
+@admin_required
+def update_report_status(report_id, new_status):
+    report = Report.query.get_or_404(report_id)
+    if new_status in ['pending', 'reviewed', 'dismissed']:
+        report.status = new_status
+        db.session.commit()
+        flash(f"Report #{report.id} marked as {new_status}.", "info")
+    return redirect(url_for('admin.reports_list'))
+
+
+@admin_bp.route('/skills')
+@login_required
+@admin_required
+def skills_list():
+    skills = UserSkill.query.order_by(UserSkill.created_at.desc()).all()
+    return render_template('admin/skills_list.html', skills=skills)
