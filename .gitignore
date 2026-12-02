@@ -1,0 +1,28 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Flask & Database
+instance/*.db
+instance/*.sqlite
+*.db
+.env
+
+# Testing & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# User Uploads
+uploads/profile_photos/*
+!uploads/profile_photos/.gitkeep
+!instance/.gitkeep
+!migrations/.gitkeep

@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}My Learning Dashboard - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header Banner -->
+    <div class="dashboard-hero d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="avatar-placeholder" style="width: 58px; height: 58px; font-size: 1.5rem; background: #C84B31;">
+                {{ user.full_name[0] }}
+            </div>
+            <div>
+                <h2 class="fw-extrabold mb-1">Hello, {{ user.full_name }}! 👋</h2>
+                <div class="text-muted small">
+                    <span class="me-3"><i class="bi bi-geo-alt me-1"></i> {{ user.location or 'Location not specified' }}</span>
+                    <span><i class="bi bi-clock me-1"></i> Availability: {{ user.availability }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('skills.add_skill') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-lg me-1"></i> Add Teaching Skill
+            </a>
+            <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-compass me-1"></i> Find Learning Partners
+            </a>
+        </div>
+    </div>
+
+    <!-- Stat Summary Cards Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-terracotta">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+                <div>
+                    <div class="stat-number">{{ offered_count }}</div>
+                    <div class="stat-label">Skills I Teach</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-amber">
+                    <i class="bi bi-bookmark-star"></i>
+                </div>
+                <div>
+                    <div class="stat-number">{{ wanted_count }}</div>
+                    <div class="stat-label">Skills I Want</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-sage">
+                    <i class="bi bi-check2-circle"></i>
+                </div>
+                <div>
+                    <div class="stat-number">{{ completed_sessions }}</div>
+                    <div class="stat-label">Completed Sessions</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #FEF3C7; color: #D97706;">
+                    <i class="bi bi-star"></i>
+                </div>
+                <div>
+                    <div class="stat-number">
+                        {{ avg_rating if avg_rating > 0 else '—' }}
+                        {% if avg_rating > 0 %}<small class="fs-6 text-muted">({{ reviews_count }})</small>{% endif %}
+                    </div>
+                    <div class="stat-label">Community Rating</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Column: Smart Matches -->
+        <div class="col-lg-8">
+            <!-- Smart Skill Matching Section -->
+            <div class="card p-4 mb-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="fw-bold mb-0"><i class="bi bi-magic text-warning me-2"></i> Smart Recommended Matches</h4>
+                        <small class="text-muted">Calculated based on your teaching craft and learning wishlist</small>
+                    </div>
+                    <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-outline-primary btn-sm">
+                        Browse All
+                    </a>
+                </div>
+
+                <div class="row g-3">
+                    {% for match in recommended_matches %}
+                    <div class="col-12">
+                        <div class="match-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-placeholder" style="width: 44px; height: 44px;">
+                                        {{ match.user.full_name[0] }}
+                                    </div>
+                                    <div>
+                                        <a href="{{ url_for('profile.user_profile', username=match.user.username) }}" class="fw-bold text-dark fs-6 d-block">
+                                            {{ match.user.full_name }}
+                                        </a>
+                                        <small class="text-muted">
+                                            {{ match.user.location or 'Remote' }} &bull;
+                                            <span class="star-rating"><i class="bi bi-star-fill"></i> {{ match.rating if match.rating > 0 else 'New' }}</span>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge-sage fw-bold">{{ match.score }}% Match</span>
+                                    <div class="small text-muted">{{ match.match_type }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row g-2 mb-3 bg-light p-2 rounded-3 small">
+                                <div class="col-sm-6">
+                                    <span class="text-muted d-block">You could learn:</span>
+                                    {% if match.i_learn %}
+                                        {% for skill in match.i_learn %}
+                                            <span class="skill-pill-wanted me-1 d-inline-block my-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">Browse profile for offerings</span>
+                                    {% endif %}
+                                </div>
+                                <div class="col-sm-6 border-start-sm">
+                                    <span class="text-muted d-block">You could teach:</span>
+                                    {% if match.they_learn %}
+                                        {% for skill in match.they_learn %}
+                                            <span class="skill-pill-offered me-1 d-inline-block my-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">Mutual interest match</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-muted">
+                                    <i class="bi bi-clock me-1"></i> {{ match.user.availability }}
+                                </span>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('profile.user_profile', username=match.user.username) }}" class="btn btn-sm btn-outline-primary">
+                                        View Profile
+                                    </a>
+                                    <a href="{{ url_for('requests.send_request', user_id=match.user.id) }}" class="btn btn-sm btn-primary">
+                                        Propose Swap
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 text-center py-4 text-muted">
+                        <i class="bi bi-lightbulb fs-2 text-warning d-block mb-2"></i>
+                        <p class="mb-2">Add more skills to your teaching list and learning wishlist to unlock smart matches!</p>
+                        <a href="{{ url_for('skills.add_skill') }}" class="btn btn-sm btn-primary me-2">Add Teaching Skill</a>
+                        <a href="{{ url_for('skills.add_wanted_skill') }}" class="btn btn-sm btn-outline-primary">Add Learning Goal</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Upcoming Learning Sessions -->
+            <div class="card p-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-calendar-event me-2 text-primary"></i> Upcoming Sessions</h5>
+                    <a href="{{ url_for('sessions.my_sessions') }}" class="small fw-semibold">View All</a>
+                </div>
+
+                {% if upcoming_sessions %}
+                    {% for session in upcoming_sessions %}
+                    <div class="session-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="session-date-badge">
+                                <div class="session-date-day">{{ session.scheduled_at.strftime('%d') }}</div>
+                                <div class="session-date-month">{{ session.scheduled_at.strftime('%b') }}</div>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-dark">{{ session.skill_name }}</h6>
+                                <small class="text-muted">
+                                    With 
+                                    {% if session.mentor_id == current_user.id %}
+                                        {{ session.learner.full_name }} (You are Mentor)
+                                    {% else %}
+                                        {{ session.mentor.full_name }} (You are Learner)
+                                    {% endif %}
+                                    &bull; {{ session.scheduled_at.strftime('%I:%M %p') }} ({{ session.duration_minutes }}m)
+                                </small>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <a href="{{ url_for('sessions.session_details', session_id=session.id) }}" class="btn btn-sm btn-outline-primary">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-4 text-muted small">
+                        <i class="bi bi-calendar-plus fs-3 d-block mb-1"></i>
+                        No sessions scheduled yet. Check accepted requests to schedule your next learning session!
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Pending Requests & Quick Actions -->
+        <div class="col-lg-4">
+            <!-- Pending Requests Card -->
+            <div class="card p-4 mb-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-envelope-open me-2 text-warning"></i> Incoming Requests</h5>
+                    <a href="{{ url_for('requests.received_requests') }}" class="small fw-semibold">View All</a>
+                </div>
+
+                {% if pending_requests %}
+                    {% for req in pending_requests %}
+                    <div class="p-3 rounded-3 mb-2" style="background: #FFFDFB; border: 1px solid var(--border-subtle);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <div class="avatar-placeholder" style="width: 28px; height: 28px; font-size: 0.75rem;">
+                                {{ req.sender.full_name[0] }}
+                            </div>
+                            <span class="fw-bold small text-dark">{{ req.sender.full_name }}</span>
+                        </div>
+                        <div class="small text-muted mb-2">
+                            Wants to learn: <strong class="text-dark">{{ req.requested_skill_name }}</strong><br>
+                            Offers: <span class="badge-terracotta">{{ req.offered_skill_name }}</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <form action="{{ url_for('requests.respond_request', request_id=req.id, action='accept') }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-primary py-0 px-2 small">Accept</button>
+                            </form>
+                            <form action="{{ url_for('requests.respond_request', request_id=req.id, action='reject') }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary py-0 px-2 small">Decline</button>
+                            </form>
+                            <a href="{{ url_for('requests.request_details', request_id=req.id) }}" class="btn btn-sm btn-link py-0 px-1 text-muted small">Review</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted small text-center my-3">No pending exchange requests at the moment.</p>
+                {% endif %}
+            </div>
+
+            <!-- Profile Summary Card -->
+            <div class="card p-4 border-0 shadow-sm">
+                <h6 class="fw-bold mb-3">My Exchange Profile</h6>
+                <div class="d-flex flex-column gap-2 small">
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Username:</span>
+                        <span class="fw-semibold text-dark">@{{ user.username }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Location:</span>
+                        <span class="fw-semibold text-dark">{{ user.location or 'Not specified' }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Availability:</span>
+                        <span class="fw-semibold text-dark">{{ user.availability }}</span>
+                    </div>
+                    <hr class="my-2">
+                    <a href="{{ url_for('profile.my_profile') }}" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="bi bi-pencil-square me-1"></i> Edit Skills & Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

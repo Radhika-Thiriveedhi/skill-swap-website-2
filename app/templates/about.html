@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}About SkillSwap - Peer-to-Peer Knowledge Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <span class="badge-terracotta mb-2">Our Mission & Community</span>
+                <h1 class="display-5 fw-extrabold text-dark mt-2">Knowledge is meant to be shared, not gatekept.</h1>
+                <p class="lead text-muted mt-3">
+                    SkillSwap is a human-first peer learning platform where curiosity meets generous mentorship.
+                </p>
+            </div>
+
+            <!-- Story / Vision Card -->
+            <div class="card p-4 p-md-5 mb-4 border-0 shadow-sm">
+                <h3 class="fw-bold mb-3" style="color: var(--primary);">The SkillSwap Philosophy</h3>
+                <p class="text-body">
+                    In today's digital landscape, learning a new discipline often means purchasing expensive recorded courses or scrolling through noisy tutorials without feedback. But the most memorable, transformative learning experiences have always happened one-on-one—through conversational exchanges, shared projects, and patient peer mentors.
+                </p>
+                <p class="text-body mb-0">
+                    SkillSwap was created to revive the collaborative barter tradition for modern skills. Whether you're a software engineer wanting to learn Italian, or a graphic designer looking to grasp Python data analysis, someone in the community is seeking the exact craft you possess.
+                </p>
+            </div>
+
+            <!-- The Smart Matching Engine Explained -->
+            <div class="card p-4 p-md-5 mb-4 border-0 shadow-sm" style="background-color: #FFFDF9;">
+                <h3 class="fw-bold mb-3"><i class="bi bi-cpu text-warning me-2"></i> How Our Smart Matching Engine Works</h3>
+                <p class="text-body">
+                    Unlike AI black-boxes or ad-driven networks, SkillSwap’s matching algorithm uses transparent, deterministic compatibility scoring:
+                </p>
+                <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                    <li class="d-flex align-items-start gap-3">
+                        <span class="badge-terracotta px-2 py-1"><i class="bi bi-arrow-repeat"></i></span>
+                        <div>
+                            <strong>Direct Mutual Swap (80-99% Score):</strong>
+                            <div class="text-muted small">You teach what they want to learn, AND they teach what you want to learn. This produces the highest synergy for continuous collaboration.</div>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start gap-3">
+                        <span class="badge-amber px-2 py-1"><i class="bi bi-mortarboard"></i></span>
+                        <div>
+                            <strong>Mentorship Alignment (60-80% Score):</strong>
+                            <div class="text-muted small">A peer has demonstrated proficiency in a skill on your learning wishlist, ready to guide you.</div>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start gap-3">
+                        <span class="badge-sage px-2 py-1"><i class="bi bi-tags"></i></span>
+                        <div>
+                            <strong>Category Affinity (40-60% Score):</strong>
+                            <div class="text-muted small">Common interest domains (e.g. Creative Arts, Tech, Languages) enabling cross-disciplinary discovery.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Community Guidelines -->
+            <div class="card p-4 p-md-5 mb-4 border-0 shadow-sm" id="community-guidelines">
+                <h3 class="fw-bold mb-3" style="color: var(--sage);"><i class="bi bi-shield-check me-2"></i> Community Guidelines</h3>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Show Up Prepared & On Time</h6>
+                        <p class="text-muted small">Respect your learning partner's calendar. If unexpected events occur, reschedule at least 24 hours in advance.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Constructive, Kind Feedback</h6>
+                        <p class="text-muted small">Everyone starts somewhere. Encourage beginners and provide actionable, warm tips during practice.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Respect Boundaries</h6>
+                        <p class="text-muted small">SkillSwap is strictly an educational community. Commercial solicitation, spam, or inappropriate behavior will result in account ban.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Verified Transparency</h6>
+                        <p class="text-muted small">Honest self-reporting of proficiency levels guarantees good expectations for both learners and teachers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-4">
+                    Join the Movement Today
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}SkillSwap - Learn by Sharing, Grow by Teaching{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-wrapper">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: var(--primary-light); color: var(--primary); font-size: 0.88rem; font-weight: 700;">
+                    <i class="bi bi-stars"></i> Direct Peer-to-Peer Knowledge Exchange
+                </div>
+                <h1 class="display-4 fw-extrabold mb-3" style="line-height: 1.15; color: var(--text-dark);">
+                    Teach what you love. <br>
+                    <span style="color: var(--primary);">Learn what you need.</span>
+                </h1>
+                <p class="lead text-muted mb-4" style="max-width: 580px;">
+                    Skip expensive courses and static videos. SkillSwap connects you with real peers who have complementary skills. Exchange 1-on-1 sessions, review each other’s craft, and grow together.
+                </p>
+                <div class="d-flex flex-wrap gap-3 hero-actions">
+                    <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-search me-2"></i> Explore Available Skills
+                    </a>
+                    {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg px-4">
+                        Join Community Free
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('dashboard.user_dashboard') }}" class="btn btn-outline-primary btn-lg px-4">
+                        Go to My Dashboard
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="d-flex align-items-center gap-4 mt-4 pt-2 text-muted small">
+                    <div><i class="bi bi-check2-circle text-success me-1"></i> No membership fees</div>
+                    <div><i class="bi bi-check2-circle text-success me-1"></i> Smart match algorithm</div>
+                    <div><i class="bi bi-check2-circle text-success me-1"></i> Verified ratings</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <!-- Visual Human Interactive Graphic: The Skill Exchange Card -->
+                <div class="card p-4 shadow-lg border-0" style="background: #FFFDF9; border-radius: 24px;">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <span class="badge-terracotta"><i class="bi bi-shuffle me-1"></i> Live Swap Match</span>
+                        <span class="badge-sage fw-bold">98% Compatibility</span>
+                    </div>
+
+                    <!-- Partner 1 -->
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-2" style="background: #FDF2EE;">
+                        <div class="avatar-placeholder" style="background: #C84B31;">SC</div>
+                        <div>
+                            <div class="fw-bold text-dark">Sarah Chen</div>
+                            <div class="small text-muted"><span class="badge-amber me-1">Offers:</span> UI/UX & Figma</div>
+                            <div class="small text-muted"><span class="badge-terracotta me-1">Wants:</span> Python Backend</div>
+                        </div>
+                    </div>
+
+                    <!-- Center Exchange Arrow -->
+                    <div class="text-center my-1 text-muted">
+                        <i class="bi bi-arrow-down-up fs-4" style="color: var(--secondary);"></i>
+                    </div>
+
+                    <!-- Partner 2 -->
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background: #F8F5EE;">
+                        <div class="avatar-placeholder" style="background: #D97706;">MV</div>
+                        <div>
+                            <div class="fw-bold text-dark">Marcus Vance</div>
+                            <div class="small text-muted"><span class="badge-amber me-1">Offers:</span> Python & Flask API</div>
+                            <div class="small text-muted"><span class="badge-terracotta me-1">Wants:</span> UI/UX Design</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 text-center text-muted small">
+                        Mutual swap opportunity: Zero money spent, 100% genuine learning.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Counter Banner -->
+<section class="py-4 border-bottom" style="background-color: #FFFDFB;">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="fs-2 fw-extrabold text-dark">{{ stats.members if stats.members > 0 else 180 }}+</div>
+                <div class="text-muted small fw-semibold text-uppercase">Active Mentors & Learners</div>
+            </div>
+            <div class="col-md-4 border-start border-end">
+                <div class="fs-2 fw-extrabold" style="color: var(--primary);">{{ stats.skills if stats.skills > 0 else 95 }}+</div>
+                <div class="text-muted small fw-semibold text-uppercase">Skills Ready to Teach</div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-2 fw-extrabold" style="color: var(--secondary);">{{ stats.sessions if stats.sessions > 0 else 240 }}+</div>
+                <div class="text-muted small fw-semibold text-uppercase">1-on-1 Sessions Completed</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="badge-terracotta mb-2">Simple 4-Step Process</span>
+            <h2 class="fw-bold mt-2">How SkillSwap Works in Practice</h2>
+            <p class="text-muted">A structured, respectful platform designed for real people to share real crafts.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon stat-icon-terracotta">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h5 class="fw-bold">1. List Your Skills</h5>
+                    <p class="text-muted small mb-0">Share what you can teach (Python, Guitar, Design) and what you are curious to learn.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon stat-icon-amber">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h5 class="fw-bold">2. Smart Matching</h5>
+                    <p class="text-muted small mb-0">Our local matching engine identifies peers with complementary needs and calculates match scores.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon stat-icon-sage">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h5 class="fw-bold">3. Schedule a Session</h5>
+                    <p class="text-muted small mb-0">Send a request, agree on topics, and set up a video or in-person session at your convenience.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card h-100 p-4 border-0 card-hover text-center">
+                    <div class="mx-auto mb-3 stat-icon" style="background: #FDF2F8; color: #BE185D;">
+                        <i class="bi bi-star"></i>
+                    </div>
+                    <h5 class="fw-bold">4. Review & Build Trust</h5>
+                    <p class="text-muted small mb-0">After learning, leave reviews and ratings to strengthen community reputation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Skills Section -->
+<section class="py-5" style="background-color: var(--bg-muted);">
+    <div class="container py-3">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="badge-amber mb-2">Explore Craft</span>
+                <h2 class="fw-bold mb-1">Featured Community Skills</h2>
+                <p class="text-muted mb-0">Discover talents currently offered by verified community members.</p>
+            </div>
+            <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-outline-primary btn-sm">
+                View All Skills <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for skill in featured_skills %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 card-hover p-4 border-0">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge-terracotta">{{ skill.category }}</span>
+                        <span class="badge-sage small">{{ skill.proficiency_level }}</span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">{{ skill.skill_name }}</h5>
+                    <p class="text-muted small mb-3 flex-grow-1">
+                        {{ skill.description[:110] }}{% if skill.description|length > 110 %}...{% endif %}
+                    </p>
+                    <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-auto">
+                        <a href="{{ url_for('profile.user_profile', username=skill.user.username) }}" class="d-flex align-items-center gap-2 text-dark text-decoration-none">
+                            <div class="avatar-placeholder" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                {{ skill.user.full_name[0] }}
+                            </div>
+                            <div>
+                                <div class="fw-semibold small text-truncate" style="max-width: 120px;">{{ skill.user.full_name }}</div>
+                                <div class="star-rating small" style="font-size: 0.75rem;">
+                                    <i class="bi bi-star-fill"></i> {{ skill.user.average_rating() }}
+                                </div>
+                            </div>
+                        </a>
+                        <a href="{{ url_for('skills.skill_details', skill_id=skill.id) }}" class="btn btn-sm btn-outline-primary">
+                            Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">Explore our community skills catalog.</p>
+                <a href="{{ url_for('skills.explore_skills') }}" class="btn btn-primary">Browse Catalog</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="py-5 text-center">
+    <div class="container py-4">
+        <div class="card p-5 border-0 shadow-sm mx-auto" style="max-width: 820px; background: linear-gradient(135deg, #FFFDFB 0%, #FBF3EC 100%); border-radius: 28px;">
+            <div class="mx-auto mb-3 stat-icon stat-icon-terracotta" style="width: 60px; height: 60px;">
+                <i class="bi bi-heart fs-3"></i>
+            </div>
+            <h2 class="fw-extrabold mb-3">Ready to teach a skill and pick up a new passion?</h2>
+            <p class="text-muted mb-4 lead" style="max-width: 600px; margin: 0 auto;">
+                Connect with motivated peers around the world or in your city. It takes less than 2 minutes to create your profile and start swapping knowledge.
+            </p>
+            <div>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-5">
+                    Start Swapping Skills
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

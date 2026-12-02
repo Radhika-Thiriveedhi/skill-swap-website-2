@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Received Exchange Requests - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-extrabold mb-0">Learning Requests</h2>
+            <small class="text-muted">Proposals sent by community members who want to exchange skills with you</small>
+        </div>
+        <div class="btn-group">
+            <a href="{{ url_for('requests.received_requests') }}" class="btn btn-primary btn-sm">Received Requests</a>
+            <a href="{{ url_for('requests.sent_requests') }}" class="btn btn-outline-secondary btn-sm">Sent by Me</a>
+        </div>
+    </div>
+
+    {% if requests %}
+        <div class="row g-3">
+            {% for req in requests %}
+            <div class="col-12">
+                <div class="card p-3 border-0 shadow-sm">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-placeholder" style="width: 44px; height: 44px;">
+                                {{ req.sender.full_name[0] }}
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">
+                                    From: <a href="{{ url_for('profile.user_profile', username=req.sender.username) }}" class="text-dark">{{ req.sender.full_name }}</a>
+                                </h6>
+                                <div class="small text-muted">
+                                    Wants to learn your skill: <strong class="text-dark">{{ req.requested_skill_name }}</strong> &bull;
+                                    Offers in return: <span class="badge-amber">{{ req.offered_skill_name }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div>
+                                {% if req.status == 'pending' %}
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i> Action Required</span>
+                                {% elif req.status == 'accepted' %}
+                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Accepted</span>
+                                {% elif req.status == 'rejected' %}
+                                    <span class="badge bg-secondary"><i class="bi bi-x-circle me-1"></i> Declined</span>
+                                {% else %}
+                                    <span class="badge bg-light text-muted border">{{ req.status }}</span>
+                                {% endif %}
+                                <div class="text-muted small text-end mt-1">{{ req.created_at.strftime('%b %d, %Y') }}</div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('requests.request_details', request_id=req.id) }}" class="btn btn-sm btn-outline-secondary">
+                                    Read Note
+                                </a>
+                                {% if req.status == 'pending' %}
+                                    <form action="{{ url_for('requests.respond_request', request_id=req.id, action='accept') }}" method="POST">
+                                        <button class="btn btn-sm btn-primary">Accept & Connect</button>
+                                    </form>
+                                    <form action="{{ url_for('requests.respond_request', request_id=req.id, action='reject') }}" method="POST">
+                                        <button class="btn btn-sm btn-outline-secondary">Decline</button>
+                                    </form>
+                                {% elif req.status == 'accepted' %}
+                                    <a href="{{ url_for('sessions.schedule_session', request_id=req.id) }}" class="btn btn-sm btn-primary">
+                                        Schedule Session
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <div class="stat-icon stat-icon-terracotta mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.6rem;">
+                <i class="bi bi-inbox"></i>
+            </div>
+            <h5 class="fw-bold">No received requests yet</h5>
+            <p class="text-muted small mb-3">Make sure your profile has clear teaching skills so peers can find and propose exchanges to you!</p>
+            <a href="{{ url_for('skills.add_skill') }}" class="btn btn-primary btn-sm">Add Teaching Skill</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
