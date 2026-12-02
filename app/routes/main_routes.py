@@ -25,3 +25,10 @@ def index():
     matches = []
     if current_user.is_authenticated:
         matches = MatchingService.get_matches_for_user(current_user, limit=3)
+
+    return render_template('index.html', featured_skills=featured_skills, stats=stats, matches=matches)
+
+
+@main_bp.route('/about')
+def about():
+    return render_template('about.html')
