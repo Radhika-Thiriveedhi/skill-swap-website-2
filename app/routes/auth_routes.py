@@ -29,3 +29,32 @@ def register():
         
     return render_template('auth/register.html', form=form)
 
+
+@auth_bp.route('/login', methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('dashboard.user_dashboard'))
+        
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(email=form.email.data.strip().lower()).first()
+        if user and user.check_password(form.password.data):
+            if not user.is_active:
+                flash('Your account has been deactivated. Please contact support.', 'danger')
+                return render_template('auth/login.html', form=form)
+                
+            login_user(user, remember=form.remember_me.data)
+            flash(f'Welcome back, {user.full_name.split()[0]}!', 'success')
+            next_page = request.args.get('next')
+            if next_page and next_page.startswith('/'):
+                return redirect(next_page)
+            if user.is_admin:
+                return redirect(url_for('admin.dashboard'))
+            return redirect(url_for('dashboard.user_dashboard'))
+        else:
+            flash('Invalid email or password. Please verify your credentials and try again.', 'danger')
+            
+    return render_template('auth/login.html', form=form)
+
+
+@auth_bp.route('/logout')
