@@ -34,3 +34,19 @@ def test_my_sessions_page(client, test_user):
     assert b"Learning Sessions" in response.data
 
 def test_session_details_access(client, test_user, app):
+    partner = _create_partner(app, "sess_partner", "sess_partner@example.com")
+    sess = _make_session(app, test_user, partner)
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    response = client.get(f'/sessions/{sess.id}')
+    assert response.status_code == 200
+    assert b"Python Basics" in response.data
+
+def test_session_complete(client, test_user, app):
+    partner = _create_partner(app, "comp_partner", "comp_partner@example.com")
+    sess = _make_session(app, test_user, partner)
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    response = client.post(f'/sessions/complete/{sess.id}', follow_redirects=True)
+    assert response.status_code == 200
+    with app.app_context():
+        updated = Session.query.get(sess.id)
+        assert updated.status == 'completed'
