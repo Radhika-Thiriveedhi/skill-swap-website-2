@@ -9,3 +9,16 @@ def test_unauthenticated_profile_redirect(client):
     assert response.status_code == 302
     assert '/auth/login' in response.headers['Location']
 
+def test_edit_profile(client, test_user):
+    # Log in first
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    
+    response = client.post('/profile/edit', data={
+        'full_name': 'Alice Updated',
+        'location': 'New York, NY',
+        'bio': 'A passionate mentor and fast learner.',
+        'availability': 'Flexible',
+        'submit': 'Save Profile Changes'
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert b"Alice Updated" in response.data
