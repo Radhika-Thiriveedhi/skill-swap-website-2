@@ -1,6 +1,6 @@
 import os
 import uuid
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app
+from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, send_from_directory
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from extensions import db
@@ -95,3 +95,8 @@ def report_user(user_id):
         flash("Could not submit report. Please fill in the required fields.", "danger")
         
     return redirect(url_for('profile.user_profile', username=reported_user.username))
+
+
+@profile_bp.route('/avatar/<path:filename>')
+def uploaded_avatar(filename):
+    return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
