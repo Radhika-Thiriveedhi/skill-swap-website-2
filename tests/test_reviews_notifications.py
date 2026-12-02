@@ -32,3 +32,16 @@ def test_add_review_and_average_rating(client, test_user, app):
         m = db.session.get(User, mentor_id)
         assert m.average_rating() == 5.0
         assert Review.query.count() == 1
+
+
+def test_notifications_mark_all_read(client, test_user, app):
+    with app.app_context():
+        n = Notification(user_id=test_user.id, title='Hello', message='Test alert', notification_type='system')
+        db.session.add(n)
+        db.session.commit()
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    resp = client.post('/notifications/read-all', follow_redirects=True)
+    assert resp.status_code == 200
+    with app.app_context():
+        assert db.session.get(User, test_user.id).unread_notifications_count() == 0
