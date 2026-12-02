@@ -45,14 +45,14 @@ def schedule_session():
     partner = None
 
     if request_id:
-        skill_req = SkillRequest.query.get(request_id)
+        skill_req = db.session.get(SkillRequest, request_id)
         if skill_req:
             partner = skill_req.sender if skill_req.receiver_id == current_user.id else skill_req.receiver
             if not skill_name:
                 skill_name = skill_req.requested_skill_name
 
     if not partner and partner_id:
-        partner = User.query.get(partner_id)
+        partner = db.session.get(User, partner_id)
 
     form = ScheduleSessionForm()
 
