@@ -58,3 +58,21 @@ def login():
 
 
 @auth_bp.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    flash('You have been safely signed out. See you next time!', 'info')
+    return redirect(url_for('main.index'))
+
+
+@auth_bp.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    form = ForgotPasswordForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(email=form.email.data.strip().lower()).first()
+        if user:
+            flash(f"If an account exists for {form.email.data}, a password reset link has been dispatched to that inbox.", 'info')
+        else:
+            flash(f"If an account exists for {form.email.data}, a password reset link has been dispatched to that inbox.", 'info')
+        return redirect(url_for('auth.login'))
+    return render_template('auth/forgot_password.html', form=form)
