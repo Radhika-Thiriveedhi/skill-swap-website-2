@@ -44,3 +44,13 @@ def explore_skills():
                            categories=categories,
                            levels=levels)
 
+
+@skill_bp.route('/<int:skill_id>')
+def skill_details(skill_id):
+    skill = UserSkill.query.get_or_404(skill_id)
+    # Other people who teach similar skills or in the same category
+    related_skills = UserSkill.query.filter(
+        UserSkill.category == skill.category,
+        UserSkill.id != skill.id
+    ).limit(3).all()
+    return render_template('skills/skill_details.html', skill=skill, related_skills=related_skills)
