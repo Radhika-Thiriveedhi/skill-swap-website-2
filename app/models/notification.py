@@ -16,3 +16,19 @@ class Notification(db.Model):
 
     def __repr__(self):
         return f'<Notification {self.id} for User {self.user_id}: {self.title}>'
+
+
+class Report(db.Model):
+    """Reports of inappropriate content or behavior for admin moderation."""
+    __tablename__ = 'reports'
+
+    id = db.Column(db.Integer, primary_key=True)
+    reporter_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    reported_user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    reason = db.Column(db.String(100), nullable=False)
+    details = db.Column(db.Text, default='')
+    status = db.Column(db.String(20), default='pending', index=True)  # pending, reviewed, dismissed
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f'<Report {self.id}: Reporter {self.reporter_id} against {self.reported_user_id}>'
