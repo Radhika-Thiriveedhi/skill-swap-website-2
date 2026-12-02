@@ -31,3 +31,19 @@ class UserSkill(db.Model):
 
     def __repr__(self):
         return f'<UserSkill {self.skill_name} by User {self.user_id}>'
+
+
+class WantedSkill(db.Model):
+    """Skills a user wants to learn."""
+    __tablename__ = 'wanted_skills'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    skill_name = db.Column(db.String(80), nullable=False, index=True)
+    category = db.Column(db.String(60), default='General')
+    target_level = db.Column(db.String(30), default='Beginner')  # Beginner, Intermediate, Advanced
+    notes = db.Column(db.Text, default='')
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f'<WantedSkill {self.skill_name} wanted by User {self.user_id}>'
