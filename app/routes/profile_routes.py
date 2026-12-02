@@ -45,3 +45,29 @@ def edit_profile():
 
     return render_template('profile/edit_profile.html', form=form, password_form=password_form)
 
+
+@profile_bp.route('/change-password', methods=['POST'])
+@login_required
+def change_password():
+    password_form = ChangePasswordForm()
+    if password_form.validate_on_submit():
+        if not current_user.check_password(password_form.current_password.data):
+            flash('Your current password does not match.', 'danger')
+            return redirect(url_for('profile.edit_profile'))
+        
+        current_user.set_password(password_form.new_password.data)
+        db.session.commit()
+        flash('Your password has been securely updated.', 'success')
+        return redirect(url_for('profile.my_profile'))
+    
+    flash('Password update failed. Please check the requirements and try again.', 'danger')
+    return redirect(url_for('profile.edit_profile'))
+
+
+@profile_bp.route('/<username>')
+def user_profile(username):
+    user = User.query.filter_by(username=username).first_or_404()
+    reviews = user.reviews_received.order_by(db.desc('created_at')).all()
+    report_form = ReportUserForm()
+    return render_template('profile/user_profile.html', user=user, reviews=reviews, report_form=report_form)
+
