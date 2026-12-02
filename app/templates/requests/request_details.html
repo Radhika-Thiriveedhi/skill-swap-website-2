@@ -69,7 +69,38 @@
                     </div>
                 </div>
 
+                <!-- Proposal Note -->
+                <h6 class="fw-bold mb-2">Message & Learning Proposal:</h6>
+                <div class="p-3 rounded-3 bg-light text-body mb-4" style="line-height: 1.7; white-space: pre-line;">
+                    {{ req.message }}
+                </div>
 
+                {% if req.response_message %}
+                <h6 class="fw-bold mb-2">Response Note:</h6>
+                <div class="p-3 rounded-3 bg-light text-body mb-4 fst-italic">
+                    "{{ req.response_message }}"
+                </div>
+                {% endif %}
+
+                <!-- Actions -->
+                <div class="d-flex flex-wrap justify-content-end gap-2 pt-3 border-top">
+                    {% if current_user.id == req.receiver_id and req.status == 'pending' %}
+                        <form action="{{ url_for('requests.respond_request', request_id=req.id, action='accept') }}" method="POST">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-check2 me-1"></i> Accept Request & Schedule
+                            </button>
+                        </form>
+                        <form action="{{ url_for('requests.respond_request', request_id=req.id, action='reject') }}" method="POST">
+                            <button type="submit" class="btn btn-outline-secondary px-4">
+                                Decline
+                            </button>
+                        </form>
+                    {% elif req.status == 'accepted' %}
+                        <a href="{{ url_for('sessions.schedule_session', request_id=req.id) }}" class="btn btn-primary px-4">
+                            <i class="bi bi-calendar-plus me-1"></i> Schedule Session
+                        </a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>
