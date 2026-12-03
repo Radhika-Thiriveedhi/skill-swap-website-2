@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify
 from flask_login import login_required, current_user
 from extensions import db
 from app.models.skill import Skill, UserSkill, WantedSkill
@@ -147,3 +147,20 @@ def skill_details(skill_id):
         UserSkill.id != skill.id
     ).limit(3).all()
     return render_template('skills/skill_details.html', skill=skill, related_skills=related_skills)
+
+
+
+@skill_bp.route('/api/list')
+def api_list():
+    """Return active community offered skills as JSON."""
+    skills = UserSkill.query.join(User).filter(
+        User.is_active == True, UserSkill.is_active == True
+    ).order_by(UserSkill.created_at.desc()).all()
+    return jsonify([{
+        'id': s.id,
+        'skill_name': s.skill_name,
+        'category': s.category,
+        'proficiency_level': s.proficiency_level,
+        'years_of_experience': s.years_of_experience,
+        'instructor': s.user.full_name if s.user else None,
+    } for s in skills])
