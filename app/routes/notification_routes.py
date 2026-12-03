@@ -35,3 +35,11 @@ def mark_all_read():
     db.session.commit()
     flash("All notifications marked as read.", "info")
     return redirect(url_for('notifications.notifications'))
+
+
+
+@notification_bp.route('/api/unread-count')
+@login_required
+def unread_count_api():
+    """Return JSON unread notification count for current user."""
+    return jsonify({'unread_count': current_user.unread_notifications_count()})
