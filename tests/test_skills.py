@@ -90,3 +90,19 @@ def test_edit_and_delete_own_skill(client, test_user, app):
 
     res_del = client.post(f'/skills/delete/{sid}', follow_redirects=True)
     assert b'removed from your skills' in res_del.data
+
+
+
+def test_unauthorized_skill_edit_blocked(client, test_user, app):
+    from app.models.user import User
+    with app.app_context():
+        s = UserSkill(user_id=test_user.id, skill_name='Protected Skill', category='Music & Audio')
+        other = User(full_name='Other User', username='other_sk', email='other_sk@example.com', role='learner')
+        other.set_password('password123')
+        db.session.add_all([s, other])
+        db.session.commit()
+        sid = s.id
+
+    client.post('/auth/login', data={'email': 'other_sk@example.com', 'password': 'password123'})
+    res = client.post(f'/skills/delete/{sid}', follow_redirects=True)
+    assert b'do not have permission' in res.data
