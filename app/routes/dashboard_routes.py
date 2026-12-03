@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, jsonify
 from flask_login import login_required, current_user
 from app.models.skill import UserSkill, WantedSkill
 from app.models.skill_request import SkillRequest
@@ -51,3 +51,18 @@ def user_dashboard():
                            avg_rating=avg_rating,
                            reviews_count=reviews_count,
                            progress_pct=progress_pct)
+
+
+
+@dashboard_bp.route('/api/summary')
+@login_required
+def api_summary():
+    """Return personal skill, request, and session stats as JSON."""
+    pending_count = SkillRequest.query.filter_by(receiver_id=current_user.id, status='pending').count()
+    return jsonify({
+        'offered_skills': current_user.offered_skills.count(),
+        'wanted_skills': current_user.wanted_skills.count(),
+        'completed_sessions': current_user.completed_sessions_count(),
+        'pending_requests': pending_count,
+        'average_rating': current_user.average_rating(),
+    })
