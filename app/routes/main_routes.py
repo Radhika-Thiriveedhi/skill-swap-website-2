@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, jsonify
 from flask_login import current_user
 from app.models.user import User
 from app.models.skill import UserSkill
@@ -32,3 +32,10 @@ def index():
 @main_bp.route('/about')
 def about():
     return render_template('about.html')
+
+
+
+@main_bp.route('/health')
+def health():
+    """Health check endpoint returning service status."""
+    return jsonify({'status': 'ok', 'service': 'SkillSwap'}), 200
