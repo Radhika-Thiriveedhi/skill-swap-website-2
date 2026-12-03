@@ -42,3 +42,10 @@
     font-size: 1.4rem;
   }
 }
+
+@media (max-width: 767.98px) {
+  .table th, .table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
