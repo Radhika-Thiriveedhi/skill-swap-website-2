@@ -14,3 +14,5 @@ Thank you for helping improve SkillSwap!
 1. Run `python -m pytest tests/ -v` and confirm all tests pass.
 2. Keep routes thin and move domain logic into `app/services/`.
 3. Preserve the warm Terracotta & Clay palette (avoid cold corporate blues).
+
+4. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for current project maintainers and contributors.

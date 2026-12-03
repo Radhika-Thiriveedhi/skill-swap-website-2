@@ -129,3 +129,16 @@ The UI intentionally avoids cold corporate blues in favor of a **warm Terracotta
 --sage: #2D6A4F;         /* Sage Green */
 --bg-page: #FAF7F2;      /* Warm Off-White */
 ```
+
+
+---
+
+## 🔌 JSON API Endpoints
+- `GET /health` — Service health status
+- `GET /api/stats` — Live community member, skill, and completed session counts
+- `GET /skills/api/list` & `GET /skills/api/categories` — Active community skills and categories
+- `GET /dashboard/api/summary` — Authenticated user dashboard summary
+- `GET /notifications/api/unread-count` — Authenticated user unread alert count
+
+## 👥 Contributors
+See [CONTRIBUTORS.md](CONTRIBUTORS.md).
