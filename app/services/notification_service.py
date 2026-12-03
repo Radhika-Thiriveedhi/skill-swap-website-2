@@ -18,6 +18,7 @@ class NotificationService:
 
     @classmethod
     def notify_request_sent(cls, skill_request):
+        """Notify recipient when a new skill exchange request arrives."""
         sender = skill_request.sender
         receiver_id = skill_request.receiver_id
         title = "New Learning Request Received"
