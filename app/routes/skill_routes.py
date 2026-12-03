@@ -69,7 +69,7 @@ def add_skill():
 @skill_bp.route('/edit/<int:skill_id>', methods=['GET', 'POST'])
 @login_required
 def edit_skill(skill_id):
-    skill = UserSkill.query.get_or_404(skill_id)
+    skill = db.get_or_404(UserSkill, skill_id)
     if skill.user_id != current_user.id and not current_user.is_admin:
         flash("You do not have permission to edit this skill.", "danger")
         return redirect(url_for('profile.my_profile'))
@@ -91,7 +91,7 @@ def edit_skill(skill_id):
 @skill_bp.route('/delete/<int:skill_id>', methods=['POST'])
 @login_required
 def delete_skill(skill_id):
-    skill = UserSkill.query.get_or_404(skill_id)
+    skill = db.get_or_404(UserSkill, skill_id)
     if skill.user_id != current_user.id and not current_user.is_admin:
         flash("You do not have permission to delete this skill.", "danger")
         return redirect(url_for('profile.my_profile'))
@@ -126,7 +126,7 @@ def add_wanted_skill():
 @skill_bp.route('/wanted/delete/<int:wanted_id>', methods=['POST'])
 @login_required
 def delete_wanted_skill(wanted_id):
-    wanted = WantedSkill.query.get_or_404(wanted_id)
+    wanted = db.get_or_404(WantedSkill, wanted_id)
     if wanted.user_id != current_user.id and not current_user.is_admin:
         flash("You do not have permission to delete this entry.", "danger")
         return redirect(url_for('profile.my_profile'))
@@ -140,7 +140,7 @@ def delete_wanted_skill(wanted_id):
 
 @skill_bp.route('/<int:skill_id>')
 def skill_details(skill_id):
-    skill = UserSkill.query.get_or_404(skill_id)
+    skill = db.get_or_404(UserSkill, skill_id)
     # Other people who teach similar skills or in the same category
     related_skills = UserSkill.query.filter(
         UserSkill.category == skill.category,

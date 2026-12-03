@@ -15,7 +15,7 @@ def notifications():
 @notification_bp.route('/read/<int:notification_id>', methods=['POST', 'GET'])
 @login_required
 def mark_read(notification_id):
-    note = Notification.query.get_or_404(notification_id)
+    note = db.get_or_404(Notification, notification_id)
     if note.user_id != current_user.id:
         flash("Unauthorized", "danger")
         return redirect(url_for('notifications.notifications'))
