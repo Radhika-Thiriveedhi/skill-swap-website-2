@@ -164,3 +164,13 @@ def api_list():
         'years_of_experience': s.years_of_experience,
         'instructor': s.user.full_name if s.user else None,
     } for s in skills])
+
+
+
+@skill_bp.route('/api/categories')
+def api_categories():
+    """Return supported skill categories and proficiency levels."""
+    return jsonify({
+        'categories': [c[0] for c in CATEGORY_CHOICES],
+        'levels': [p[0] for p in PROFICIENCY_CHOICES],
+    })
