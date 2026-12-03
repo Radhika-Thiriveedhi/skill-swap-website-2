@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, jsonify
 from flask_login import current_user
 from app.models.user import User
 from app.models.skill import UserSkill
@@ -32,3 +32,21 @@ def index():
 @main_bp.route('/about')
 def about():
     return render_template('about.html')
+
+
+
+@main_bp.route('/health')
+def health():
+    """Health check endpoint returning service status."""
+    return jsonify({'status': 'ok', 'service': 'SkillSwap'}), 200
+
+
+
+@main_bp.route('/api/stats')
+def api_stats():
+    """Return live platform member, skill, and completed session counts."""
+    return jsonify({
+        'members': User.query.filter_by(is_active=True).count(),
+        'skills': UserSkill.query.filter_by(is_active=True).count(),
+        'completed_sessions': Session.query.filter_by(status='completed').count(),
+    })
