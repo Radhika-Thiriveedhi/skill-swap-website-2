@@ -47,3 +47,9 @@ def test_category_affinity_match(app):
         assert len(matches) == 1
         assert matches[0]['match_type'] == 'Category Affinity'
         assert 35 <= matches[0]['score'] <= 50
+
+
+
+def test_matching_none_user_returns_empty(app):
+    with app.app_context():
+        assert MatchingService.get_matches_for_user(None) == []
