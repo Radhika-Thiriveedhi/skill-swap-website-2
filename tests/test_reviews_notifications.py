@@ -45,3 +45,15 @@ def test_notifications_mark_all_read(client, test_user, app):
     assert resp.status_code == 200
     with app.app_context():
         assert db.session.get(User, test_user.id).unread_notifications_count() == 0
+
+
+
+def test_notifications_unread_count_api(client, test_user, app):
+    from app.services.notification_service import NotificationService
+    with app.app_context():
+        NotificationService.create_notification(test_user.id, "Welcome", "Hello SkillSwap")
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.get('/notifications/api/unread-count')
+    assert res.status_code == 200
+    assert res.get_json()['unread_count'] == 1
