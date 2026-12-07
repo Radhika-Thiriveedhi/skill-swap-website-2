@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify
 from flask_login import login_required, current_user
 from extensions import db
 from app.models.skill_request import SkillRequest
@@ -121,3 +121,18 @@ def cancel_request(request_id):
     db.session.commit()
     flash("Exchange request cancelled.", "info")
     return redirect(url_for('requests.sent_requests'))
+
+
+@request_bp.route('/api/summary')
+@login_required
+def api_summary():
+    """Return sent/received request counts for the signed-in user as JSON."""
+    return jsonify({
+        'sent_total': current_user.sent_requests.count(),
+        'received_total': current_user.received_requests.count(),
+        'received_pending': current_user.received_requests.filter_by(status='pending').count(),
+        'accepted_total': SkillRequest.query.filter(
+            ((SkillRequest.sender_id == current_user.id) | (SkillRequest.receiver_id == current_user.id)),
+            SkillRequest.status == 'accepted',
+        ).count(),
+    })
