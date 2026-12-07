@@ -51,6 +51,13 @@ def create_app(config_name='default'):
             'unread_notifications_count': unread_count
         }
 
+    @app.after_request
+    def apply_security_headers(response):
+        response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+        response.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
+        response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+        return response
+
     # Error Handlers
     @app.errorhandler(403)
     def forbidden_error(error):
