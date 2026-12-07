@@ -1,5 +1,5 @@
 from functools import wraps
-from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
+from flask import Blueprint, render_template, redirect, url_for, flash, request, abort, jsonify
 from flask_login import login_required, current_user
 from extensions import db
 from app.models.user import User
@@ -113,3 +113,17 @@ def update_report_status(report_id, new_status):
 def skills_list():
     skills = UserSkill.query.order_by(UserSkill.created_at.desc()).all()
     return render_template('admin/skills_list.html', skills=skills)
+
+
+@admin_bp.route('/api/summary')
+@login_required
+@admin_required
+def api_summary():
+    """Return platform KPI counts for administrators as JSON."""
+    return jsonify({
+        'total_users': User.query.count(),
+        'active_skills': UserSkill.query.filter_by(is_active=True).count(),
+        'total_requests': SkillRequest.query.count(),
+        'completed_sessions': Session.query.filter_by(status='completed').count(),
+        'pending_reports': Report.query.filter_by(status='pending').count(),
+    })

@@ -31,3 +31,16 @@ def test_admin_toggle_user_and_report(client, test_admin, test_user, app):
     with app.app_context():
         assert db.session.get(User, test_user.id).is_active is False
         assert db.session.get(Report, rep_id).status == 'reviewed'
+
+
+def test_admin_api_summary_rbac_and_payload(client, test_user, test_admin):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    assert client.get('/admin/api/summary').status_code == 403
+
+    client.get('/auth/logout')
+    client.post('/auth/login', data={'email': test_admin.email, 'password': 'adminpass123'})
+    res = client.get('/admin/api/summary')
+    assert res.status_code == 200
+    body = res.get_json()
+    assert body['total_users'] >= 2
+    assert 'pending_reports' in body
