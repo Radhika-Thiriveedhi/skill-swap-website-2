@@ -36,7 +36,7 @@ class SchedulingService:
 
     @staticmethod
     def complete_session(session):
-        """Marks a session as completed and notifies participants for reviews."""
+        """Transition a scheduled session to completed and prompt participants for feedback."""
         session.status = 'completed'
         db.session.commit()
         NotificationService.notify_session_completed(session)
