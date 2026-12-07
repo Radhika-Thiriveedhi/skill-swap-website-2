@@ -9,6 +9,7 @@ main_bp = Blueprint('main', __name__)
 
 @main_bp.route('/')
 def index():
+    """Render the public landing page with featured skills, platform stats, and peer matches."""
     # Featured skill listings
     featured_skills = UserSkill.query.join(User).filter(
         User.is_active == True, UserSkill.is_active == True
@@ -31,6 +32,7 @@ def index():
 
 @main_bp.route('/about')
 def about():
+    """Render the platform mission and how-it-works page."""
     return render_template('about.html')
 
 
