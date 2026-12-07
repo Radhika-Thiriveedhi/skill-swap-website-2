@@ -74,3 +74,14 @@ def test_unauthorized_user_cannot_view_session(client, test_user, app):
     resp = client.get(f'/sessions/{sess.id}', follow_redirects=True)
     assert resp.status_code == 200
     assert b'not authorized' in resp.data
+
+
+def test_sessions_api_summary(client, test_user, app):
+    assert client.get('/sessions/api/summary', follow_redirects=False).status_code == 302
+    partner = _create_partner(app, 'sess_sum_p', 'sess_sum_p@example.com')
+    _make_session(app, test_user, partner)
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.get('/sessions/api/summary')
+    assert res.status_code == 200
+    assert res.get_json() == {'upcoming': 1, 'completed': 0, 'cancelled': 0}
