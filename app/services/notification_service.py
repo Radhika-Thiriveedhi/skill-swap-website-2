@@ -28,6 +28,7 @@ class NotificationService:
 
     @classmethod
     def notify_request_status(cls, skill_request, action):
+        """Send status notification to request sender when recipient accepts or rejects."""
         receiver = skill_request.receiver
         sender_id = skill_request.sender_id
         title = f"Skill Request {action.capitalize()}"
