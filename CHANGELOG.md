@@ -13,3 +13,11 @@
 - Admin dashboard for user moderation, report resolution, and skill oversight.
 - Warm Terracotta & Clay UI theme built with Bootstrap 5.
 - Automated Pytest suite covering auth, profiles, skills, matching, requests, sessions, reviews, notifications, admin, and errors.
+
+## [1.1.0] - 2026-12-07
+
+### Added
+- JSON summary endpoints: `GET /requests/api/summary`, `GET /sessions/api/summary`, `GET /reviews/api/summary`, and `GET /admin/api/summary`.
+- Optional `?category=` filtering support on `GET /skills/api/list`.
+- `@media (prefers-reduced-motion: reduce)` and `@media print` CSS accessibility polish.
+- Expanded session cancellation, request rejection, isolation, and API test suites.
