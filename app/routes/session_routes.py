@@ -1,5 +1,5 @@
 from datetime import datetime
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify
 from flask_login import login_required, current_user
 from extensions import db
 from app.models.session import Session
@@ -133,3 +133,15 @@ def cancel_session(session_id):
     SchedulingService.cancel_session(sess, cancelled_by_user=current_user)
     flash("Session has been cancelled.", "info")
     return redirect(url_for('sessions.my_sessions'))
+
+
+@session_bp.route('/api/summary')
+@login_required
+def api_summary():
+    """Return upcoming, completed, and cancelled session counts as JSON."""
+    base = Session.query.filter((Session.mentor_id == current_user.id) | (Session.learner_id == current_user.id))
+    return jsonify({
+        'upcoming': base.filter(Session.status == 'scheduled').count(),
+        'completed': base.filter(Session.status == 'completed').count(),
+        'cancelled': base.filter(Session.status == 'cancelled').count(),
+    })
