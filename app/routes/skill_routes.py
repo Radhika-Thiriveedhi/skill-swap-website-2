@@ -152,10 +152,14 @@ def skill_details(skill_id):
 
 @skill_bp.route('/api/list')
 def api_list():
-    """Return active community offered skills as JSON."""
-    skills = UserSkill.query.join(User).filter(
+    """Return active community offered skills as JSON with optional category filter."""
+    category = request.args.get('category', '').strip()
+    query = UserSkill.query.join(User).filter(
         User.is_active == True, UserSkill.is_active == True
-    ).order_by(UserSkill.created_at.desc()).all()
+    )
+    if category:
+        query = query.filter(UserSkill.category == category)
+    skills = query.order_by(UserSkill.created_at.desc()).all()
     return jsonify([{
         'id': s.id,
         'skill_name': s.skill_name,
