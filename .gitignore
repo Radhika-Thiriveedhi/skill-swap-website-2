@@ -1,4 +1,4 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
 *.class
@@ -10,14 +10,18 @@ env/
 
 # Flask & Database
 instance/*.db
+instance/*.db-journal
 instance/*.sqlite
 *.db
 .env
+.env.local
 
-# Testing & IDE
+# Testing, Logs & Outputs
 .pytest_cache/
 .coverage
 htmlcov/
+*.log
+outputs/
 .vscode/
 .idea/
 
