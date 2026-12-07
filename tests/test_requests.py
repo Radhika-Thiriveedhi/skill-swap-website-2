@@ -102,3 +102,18 @@ def test_requests_api_summary(client, test_user, app):
     res = client.get('/requests/api/summary')
     assert res.status_code == 200
     assert res.get_json() == {'sent_total': 0, 'received_total': 1, 'received_pending': 1, 'accepted_total': 0}
+
+
+def test_respond_request_reject_flow(client, test_user, app):
+    partner = _create_partner(app, 'rej_partner', 'rej_p@example.com')
+    with app.app_context():
+        req = SkillRequest(sender_id=partner.id, receiver_id=test_user.id, offered_skill_name='SEO', requested_skill_name='Python', message='Would love to swap!')
+        db.session.add(req)
+        db.session.commit()
+        rid = req.id
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.post(f'/requests/respond/{rid}/reject', follow_redirects=True)
+    assert res.status_code == 200
+    with app.app_context():
+        assert db.session.get(SkillRequest, rid).status == 'rejected'
