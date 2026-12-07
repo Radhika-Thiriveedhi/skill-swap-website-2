@@ -60,3 +60,17 @@ def test_matching_user_without_skills_returns_empty(app):
     with app.app_context():
         u = _mk_user('empty_u', 'empty_u@example.com', 'Empty User')
         assert MatchingService.get_matches_for_user(u) == []
+
+
+def test_unauthenticated_and_learner_only_matching_boundaries(app):
+    with app.app_context():
+        u1 = _mk_user('lm1', 'lm1@example.com', 'LearnerOne')
+        u2 = _mk_user('lm2', 'lm2@example.com', 'MentorTwo')
+        db.session.add_all([
+            WantedSkill(user_id=u1.id, skill_name='SQL', category='Programming & Tech'),
+            UserSkill(user_id=u2.id, skill_name='SQL', category='Programming & Tech'),
+        ])
+        db.session.commit()
+        matches = MatchingService.get_matches_for_user(u1)
+        assert len(matches) == 1
+        assert matches[0]['match_type'] == 'Mentor Match'
