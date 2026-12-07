@@ -12,7 +12,7 @@ review_bp = Blueprint('reviews', __name__)
 @login_required
 def add_review(session_id):
     """Collect a verified 1-5 star review once a learning session is completed."""
-    sess = Session.query.get_or_404(session_id)
+    sess = db.get_or_404(Session, session_id)
     if current_user.id not in [sess.mentor_id, sess.learner_id]:
         flash("You can only review sessions you participated in.", "danger")
         return redirect(url_for('sessions.my_sessions'))

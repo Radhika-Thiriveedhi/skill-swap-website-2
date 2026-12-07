@@ -66,7 +66,7 @@ def schedule_session():
             flash("Please specify a valid learning partner for this session.", "danger")
             return redirect(url_for('sessions.my_sessions'))
 
-        target_partner = User.query.get_or_404(target_partner_id)
+        target_partner = db.get_or_404(User, target_partner_id)
 
         # Decide roles: current_user or partner as mentor
         role = request.form.get('my_role', 'mentor')
@@ -97,7 +97,7 @@ def schedule_session():
 @session_bp.route('/<int:session_id>')
 @login_required
 def session_details(session_id):
-    sess = Session.query.get_or_404(session_id)
+    sess = db.get_or_404(Session, session_id)
     if current_user.id not in [sess.mentor_id, sess.learner_id] and not current_user.is_admin:
         flash("You are not authorized to view this session.", "danger")
         return redirect(url_for('sessions.my_sessions'))
@@ -112,7 +112,7 @@ def session_details(session_id):
 @session_bp.route('/complete/<int:session_id>', methods=['POST'])
 @login_required
 def complete_session(session_id):
-    sess = Session.query.get_or_404(session_id)
+    sess = db.get_or_404(Session, session_id)
     if current_user.id not in [sess.mentor_id, sess.learner_id]:
         flash("Unauthorized action.", "danger")
         return redirect(url_for('sessions.my_sessions'))
@@ -125,7 +125,7 @@ def complete_session(session_id):
 @session_bp.route('/cancel/<int:session_id>', methods=['POST'])
 @login_required
 def cancel_session(session_id):
-    sess = Session.query.get_or_404(session_id)
+    sess = db.get_or_404(Session, session_id)
     if current_user.id not in [sess.mentor_id, sess.learner_id] and not current_user.is_admin:
         flash("Unauthorized action.", "danger")
         return redirect(url_for('sessions.my_sessions'))

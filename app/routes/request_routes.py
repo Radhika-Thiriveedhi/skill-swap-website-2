@@ -11,7 +11,7 @@ request_bp = Blueprint('requests', __name__)
 @request_bp.route('/send/<int:user_id>', methods=['GET', 'POST'])
 @login_required
 def send_request(user_id):
-    receiver = User.query.get_or_404(user_id)
+    receiver = db.get_or_404(User, user_id)
     if receiver.id == current_user.id:
         flash("You cannot send a skill exchange request to yourself.", "warning")
         return redirect(url_for('skills.explore_skills'))
@@ -73,7 +73,7 @@ def received_requests():
 @request_bp.route('/<int:request_id>')
 @login_required
 def request_details(request_id):
-    skill_request = SkillRequest.query.get_or_404(request_id)
+    skill_request = db.get_or_404(SkillRequest, request_id)
     if current_user.id not in [skill_request.sender_id, skill_request.receiver_id] and not current_user.is_admin:
         flash("You do not have access to view this request.", "danger")
         return redirect(url_for('dashboard.user_dashboard'))
@@ -83,7 +83,7 @@ def request_details(request_id):
 @request_bp.route('/respond/<int:request_id>/<action>', methods=['POST'])
 @login_required
 def respond_request(request_id, action):
-    skill_request = SkillRequest.query.get_or_404(request_id)
+    skill_request = db.get_or_404(SkillRequest, request_id)
     if skill_request.receiver_id != current_user.id:
         flash("Only the recipient can respond to this request.", "danger")
         return redirect(url_for('requests.received_requests'))
@@ -112,7 +112,7 @@ def respond_request(request_id, action):
 @request_bp.route('/cancel/<int:request_id>', methods=['POST'])
 @login_required
 def cancel_request(request_id):
-    skill_request = SkillRequest.query.get_or_404(request_id)
+    skill_request = db.get_or_404(SkillRequest, request_id)
     if skill_request.sender_id != current_user.id:
         flash("You can only cancel requests you sent.", "danger")
         return redirect(url_for('requests.sent_requests'))

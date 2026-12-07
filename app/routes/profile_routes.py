@@ -76,7 +76,7 @@ def user_profile(username):
 @profile_bp.route('/report/<int:user_id>', methods=['POST'])
 @login_required
 def report_user(user_id):
-    reported_user = User.query.get_or_404(user_id)
+    reported_user = db.get_or_404(User, user_id)
     if reported_user.id == current_user.id:
         flash("You cannot report your own profile.", "warning")
         return redirect(url_for('profile.my_profile'))
