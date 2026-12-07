@@ -57,3 +57,23 @@ def test_notifications_unread_count_api(client, test_user, app):
     res = client.get('/notifications/api/unread-count')
     assert res.status_code == 200
     assert res.get_json()['unread_count'] == 1
+
+
+def test_reviews_api_summary(client, test_user, app):
+    res_empty = client.get('/reviews/api/summary')
+    assert res_empty.status_code == 200
+    assert res_empty.get_json() == {'total_reviews': 0, 'average_rating': 0.0}
+
+    with app.app_context():
+        peer = User(full_name='Peer R', username='peerr', email='peerr@example.com')
+        peer.set_password('password123')
+        db.session.add(peer)
+        db.session.flush()
+        sess = Session(mentor_id=peer.id, learner_id=test_user.id, skill_name='Docker', scheduled_at=datetime.utcnow() - timedelta(days=1), status='completed')
+        db.session.add(sess)
+        db.session.flush()
+        db.session.add(Review(session_id=sess.id, reviewer_id=test_user.id, reviewee_id=peer.id, rating=5, comment='Awesome mentor!'))
+        db.session.commit()
+
+    res = client.get('/reviews/api/summary')
+    assert res.get_json() == {'total_reviews': 1, 'average_rating': 5.0}
