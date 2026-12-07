@@ -84,3 +84,36 @@ def test_end_to_end_peer_skill_exchange_lifecycle(app, client):
     rev_sum = client.get('/reviews/api/summary').get_json()
     assert rev_sum['total_reviews'] == 1
     assert rev_sum['average_rating'] == 5.0
+
+
+def test_duplicate_review_blocked_and_session_cancellation(app, client):
+    with app.app_context():
+        m = User(full_name='DupM', username='dupm', email='dupm@example.com', role='learner')
+        m.set_password('password123')
+        l = User(full_name='DupL', username='dupl', email='dupl@example.com', role='learner')
+        l.set_password('password123')
+        db.session.add_all([m, l])
+        db.session.commit()
+
+        s_done = SchedulingService.schedule_session(
+            mentor_id=m.id, learner_id=l.id, skill_name='SQL',
+            scheduled_at=datetime.utcnow() + timedelta(days=2), scheduled_by_user=m,
+        )
+        SchedulingService.complete_session(s_done)
+        s_sched = SchedulingService.schedule_session(
+            mentor_id=m.id, learner_id=l.id, skill_name='Git',
+            scheduled_at=datetime.utcnow() + timedelta(days=5), scheduled_by_user=m,
+        )
+        done_id, sched_id = s_done.id, s_sched.id
+
+    client.post('/auth/login', data={'email': 'dupl@example.com', 'password': 'password123'})
+    client.post(f'/reviews/add/{done_id}', data={'rating': '5', 'tags': 'Helpful', 'comment': 'Great SQL workshop!'}, follow_redirects=True)
+    dup_resp = client.post(f'/reviews/add/{done_id}', data={'rating': '4', 'tags': 'Good', 'comment': 'Second try!'}, follow_redirects=True)
+    assert b'already submitted' in dup_resp.data
+
+    with app.app_context():
+        assert Review.query.filter_by(session_id=done_id).count() == 1
+
+    client.post(f'/sessions/cancel/{sched_id}', follow_redirects=True)
+    with app.app_context():
+        assert db.session.get(Session, sched_id).status == 'cancelled'
