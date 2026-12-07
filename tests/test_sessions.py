@@ -95,3 +95,14 @@ def test_session_cancel_flow(client, test_user, app):
     assert res.status_code == 200
     with app.app_context():
         assert db.session.get(Session, sess.id).status == 'cancelled'
+
+
+def test_unauthorized_user_cannot_complete_session(client, test_user, app):
+    p1 = _create_partner(app, 'nonp1', 'nonp1@example.com')
+    p2 = _create_partner(app, 'nonp2', 'nonp2@example.com')
+    sess = _make_session(app, p1, p2)
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.post(f'/sessions/complete/{sess.id}', follow_redirects=True)
+    assert b'Unauthorized action' in res.data
+    with app.app_context():
+        assert db.session.get(Session, sess.id).status == 'scheduled'
