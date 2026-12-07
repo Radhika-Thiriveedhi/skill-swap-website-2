@@ -1,5 +1,10 @@
 # SkillSwap – Peer-to-Peer Skill Learning & Knowledge Exchange Platform
 
+[![Python](https://img.shields.io/badge/Python-3.11-C84B31.svg)](https://python.org)
+[![Flask](https://img.shields.io/badge/Flask-3.0-2D6A4F.svg)](https://flask.palletsprojects.com)
+[![Tests](https://img.shields.io/badge/Tests-57_Passing-2D6A4F.svg)](#running-tests)
+[![CI](https://github.com/Radhika-Thiriveedhi/skill-swap-website-2/actions/workflows/ci.yml/badge.svg)](https://github.com/Radhika-Thiriveedhi/skill-swap-website-2/actions/workflows/ci.yml)
+
 A full-stack Flask web application where people exchange knowledge and learn new skills through mutual peer collaboration. No paid courses. No paywalls. Just genuine human skill exchange.
 
 ## Tech Stack
@@ -55,7 +60,8 @@ Open **http://127.0.0.1:5000** in your browser.
 
 ```bash
 cd SkillSwap
-pytest tests/ -v
+python -m pytest tests/ -v
+python scripts/verify_platform.py
 ```
 
 ## Project Structure
@@ -148,3 +154,7 @@ The UI intentionally avoids cold corporate blues in favor of a **warm Terracotta
 See [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+### Documentation & Governance
+- [System Architecture](docs/ARCHITECTURE.md) • [JSON API Reference](docs/API_REFERENCE.md) • [Developer Operating Guide](docs/DEVELOPER_GUIDE.md)
+- [Contributing Guidelines](CONTRIBUTING.md) • [Code of Conduct](CODE_OF_CONDUCT.md) • [Security Policy](SECURITY.md)
