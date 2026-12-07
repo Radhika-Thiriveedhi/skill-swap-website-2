@@ -22,3 +22,10 @@ def test_edit_profile(client, test_user):
     }, follow_redirects=True)
     assert response.status_code == 200
     assert b"Alice Updated" in response.data
+
+
+def test_cannot_report_own_profile(client, test_user):
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.post(f'/profile/report/{test_user.id}', data={'reason': 'Spam', 'details': 'Self'}, follow_redirects=True)
+    assert res.status_code == 200
+    assert b'cannot report your own profile' in res.data
