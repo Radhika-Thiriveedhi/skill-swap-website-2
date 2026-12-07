@@ -85,3 +85,20 @@ def test_duplicate_pending_request_blocked(client, test_user, app):
     assert b'already have a pending request' in resp2.data
     with app.app_context():
         assert SkillRequest.query.filter_by(sender_id=test_user.id, receiver_id=partner.id).count() == 1
+
+
+def test_requests_api_summary(client, test_user, app):
+    assert client.get('/requests/api/summary', follow_redirects=False).status_code == 302
+    partner = _create_partner(app, 'req_api_p', 'req_api_p@example.com')
+    with app.app_context():
+        db.session.add(SkillRequest(
+            sender_id=partner.id, receiver_id=test_user.id,
+            offered_skill_name='Guitar', requested_skill_name='Python',
+            message='Let us trade Guitar for Python lessons!'
+        ))
+        db.session.commit()
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.get('/requests/api/summary')
+    assert res.status_code == 200
+    assert res.get_json() == {'sent_total': 0, 'received_total': 1, 'received_pending': 1, 'accepted_total': 0}
