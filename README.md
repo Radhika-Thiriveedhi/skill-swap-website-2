@@ -139,6 +139,12 @@ The UI intentionally avoids cold corporate blues in favor of a **warm Terracotta
 - `GET /skills/api/list` & `GET /skills/api/categories` — Active community skills and categories
 - `GET /dashboard/api/summary` — Authenticated user dashboard summary
 - `GET /notifications/api/unread-count` — Authenticated user unread alert count
+- `GET /requests/api/summary` — Authenticated request status counts
+- `GET /sessions/api/summary` — Authenticated learning session status counts
+- `GET /reviews/api/summary` — Aggregate peer review count and average rating
+- `GET /admin/api/summary` — Admin platform KPI metrics summary
 
 ## 👥 Contributors
 See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
