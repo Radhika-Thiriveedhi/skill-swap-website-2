@@ -85,3 +85,13 @@ def test_sessions_api_summary(client, test_user, app):
     res = client.get('/sessions/api/summary')
     assert res.status_code == 200
     assert res.get_json() == {'upcoming': 1, 'completed': 0, 'cancelled': 0}
+
+
+def test_session_cancel_flow(client, test_user, app):
+    partner = _create_partner(app, 'canc_partner', 'canc_p@example.com')
+    sess = _make_session(app, test_user, partner)
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.post(f'/sessions/cancel/{sess.id}', follow_redirects=True)
+    assert res.status_code == 200
+    with app.app_context():
+        assert db.session.get(Session, sess.id).status == 'cancelled'
