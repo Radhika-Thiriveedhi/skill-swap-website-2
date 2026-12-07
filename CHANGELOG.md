@@ -21,3 +21,14 @@
 - Optional `?category=` filtering support on `GET /skills/api/list`.
 - `@media (prefers-reduced-motion: reduce)` and `@media print` CSS accessibility polish.
 - Expanded session cancellation, request rejection, isolation, and API test suites.
+
+## [1.2.0] - 2026-12-07
+
+### Added
+- GitHub Actions CI pipeline (`.github/workflows/ci.yml`), `pytest.ini`, and expanded `.gitignore`.
+- Community & security documentation (`CODE_OF_CONDUCT.md`, `SECURITY.md`, updated `CONTRIBUTING.md`) and manuals (`docs/ARCHITECTURE.md`, `docs/API_REFERENCE.md`, `docs/DEVELOPER_GUIDE.md`).
+- HTTP security response headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) and session cookie hardening (`HttpOnly`, `SameSite=Lax`).
+- Automated platform diagnostic probe (`scripts/verify_platform.py`) and E2E exchange lifecycle integration suite (`tests/test_integration.py`).
+
+### Changed
+- Migrated remaining primary-key route lookups to SQLAlchemy 2.0 `db.get_or_404`.
