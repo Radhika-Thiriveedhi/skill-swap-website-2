@@ -117,3 +117,17 @@ def test_respond_request_reject_flow(client, test_user, app):
     assert res.status_code == 200
     with app.app_context():
         assert db.session.get(SkillRequest, rid).status == 'rejected'
+
+
+def test_unauthorized_user_cannot_view_request_details(client, test_user, app):
+    p1 = _create_partner(app, 'priv_r1', 'priv_r1@example.com')
+    p2 = _create_partner(app, 'priv_r2', 'priv_r2@example.com')
+    with app.app_context():
+        req = SkillRequest(sender_id=p1.id, receiver_id=p2.id, offered_skill_name='Go', requested_skill_name='Rust', message='Private swap proposal!')
+        db.session.add(req)
+        db.session.commit()
+        rid = req.id
+
+    client.post('/auth/login', data={'email': test_user.email, 'password': 'password123'})
+    res = client.get(f'/requests/{rid}', follow_redirects=True)
+    assert b'do not have access' in res.data
