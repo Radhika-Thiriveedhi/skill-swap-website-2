@@ -349,3 +349,13 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  .navbar, .skillswap-footer, .btn {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+}
