@@ -13,6 +13,7 @@ profile_bp = Blueprint('profile', __name__)
 @profile_bp.route('/me')
 @login_required
 def my_profile():
+    """Render the signed-in user's profile and peer review summary."""
     reviews = current_user.reviews_received.order_by(db.desc('created_at')).all()
     return render_template('profile/my_profile.html', user=current_user, reviews=reviews)
 
