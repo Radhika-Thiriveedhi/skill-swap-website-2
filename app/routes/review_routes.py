@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash
+from flask import Blueprint, render_template, redirect, url_for, flash, jsonify
 from flask_login import login_required, current_user
 from extensions import db
 from app.models.session import Session
@@ -47,3 +47,12 @@ def add_review(session_id):
         return redirect(url_for('profile.user_profile', username=reviewee.username))
 
     return render_template('reviews/add_review.html', form=form, session=sess, reviewee=reviewee)
+
+
+@review_bp.route('/api/summary')
+def api_summary():
+    """Return total published reviews and platform average rating as JSON."""
+    all_reviews = Review.query.all()
+    total = len(all_reviews)
+    avg = round(sum(r.rating for r in all_reviews) / total, 2) if total else 0.0
+    return jsonify({'total_reviews': total, 'average_rating': avg})
